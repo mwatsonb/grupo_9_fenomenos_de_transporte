@@ -28,11 +28,11 @@ Las baterías de ion-litio se han consolidado como la tecnología dominante de a
 
 ### Relevancia y sustentabilidad en el contexto chileno
 
-En Chile, la transición energética ha acelerado el despliegue de baterías de ion-litio en electromovilidad** y minería. El sistema Red Movilidad de Santiago opera cerca de 4.400 buses eléctricos (~68% de la flota) [7], mientras crecen los sistemas de almacenamiento estacionario y flotas mineras eléctricas. En julio de 2026, un seminario conjunto USACH–SERNAGEOMIN advirtió que esta expansión supera la normativa vigente [8], en paralelo a la tramitación de un proyecto de ley de seguridad contra incendios en vehículos eléctricos y recintos con baterías [9]. Asimismo, la preocupación expresada por comunidades como Los Chacayes (San Esteban) refleja que la seguridad térmica también condiciona la aceptación social de la transición energética [10].
+En Chile, la transición energética ha acelerado el despliegue de baterías de ion-litio en electromovilidad y minería. El sistema Red Movilidad de Santiago opera cerca de 4.400 buses eléctricos (~68% de la flota) [7], mientras crecen los sistemas de almacenamiento estacionario y flotas mineras eléctricas. En julio de 2026, un seminario conjunto USACH–SERNAGEOMIN advirtió que esta expansión supera la normativa vigente [8], en paralelo a la tramitación de un proyecto de ley de seguridad contra incendios en vehículos eléctricos y recintos con baterías [9]. Asimismo, la preocupación expresada por comunidades como Los Chacayes (San Esteban) refleja que la seguridad térmica también condiciona la aceptación social de la transición energética [10].
 
-Adicionalmente, la diversidad climática chilena impone condiciones operacionales diversas: según la Dirección Meteorológica de Chile (DMC) [11, 12], las temperaturas estivales abarcan desde 6,9–15,3 °C en Punta Arenas hasta máximas de 24,8 °C en Calama (entorno minero), 25,0 °C en Temuco y 30,4 °C en Santiago (con extremas históricas de 35,6 °C).
+Adicionalmente, la diversidad climática chilena varía naturalmente las condiciones operacionales. Según la Dirección Meteorológica de Chile (DMC) [11, 12], las temperaturas promedio de verano abarcan desde 6,9–15,3 °C en Punta Arenas hasta máximas de 24,8 °C en Calama (entorno minero), 25,0 °C en Temuco y 30,4 °C en Santiago (con extremas históricas de 35,6 °C).
 
-Frente a los altos costos computacionales de modelos acoplados CFD+FEM 3-D [13], este proyecto implementa un modelo unidimensional no estacionario en Python que resuelve 2 horas de propagación en pocos segundos, permitiendo dimensionar el espesor crítico de barreras aislantes de fibra cerámica y evaluar el efecto del enfriamiento convectivo bajo climas de Chile, aportando criterios cuantitativos de diseño para una electromovilidad segura y sustentable.
+Frente a los altos costos computacionales de modelos acoplados CFD+FEM 3-D [13], este proyecto implementa un modelo unidimensional no estacionario en Python que resuelve 2 horas de propagación en pocos segundos, permitiendo dimensionar el espesor crítico de barreras aislantes de fibra cerámica y evaluar el efecto del enfriamiento convectivo bajo climas del país, aportando criterios cuantitativos de diseño para una electromovilidad segura y sustentable.
 
 ---
 
@@ -63,19 +63,19 @@ Frente a los altos costos computacionales de modelos acoplados CFD+FEM 3-D [13],
 
 ### Componentes y fenómeno de transporte
 
-Se modela un módulo de almacenamiento compuesto por $N$ celdas prismáticas comerciales de ion-litio de 100 Ah dispuestas en serie (espesor $L_c = 50\text{ mm}$ en la dirección de propagación $x$, ancho $W = 175\text{ mm}$ y alto $H = 165\text{ mm}$) [14], separadas por $N-1$ barreras térmicas de manta de fibra cerámica de espesor variable $e_{\text{ais}} \in \{1, 2, 3, 5\}\text{ mm}$ [15, 16]. Como escenario conservador, se combinan las propiedades geométricas y termofísicas de la celda prismática de 100 Ah [14] con la cinética exotérmica de descomposición de celdas NMC111 [6].
+Se modela un módulo de almacenamiento compuesto por $N$ celdas prismáticas comerciales de ion-litio de 100 Ah, dispuestas en serie (espesor $L_c = 50\text{ mm}$ en la dirección de propagación $x$, ancho $W = 175\text{ mm}$ y alto $H = 165\text{ mm}$) [14], separadas por $N-1$ barreras térmicas de manta de fibra cerámica de espesor variable $e_{\text{ais}} \in \{1, 2, 3, 5\}\text{ mm}$ [15, 16]. Como escenario conservador, se combinan las propiedades geométricas y termofísicas de la celda prismática de 100 Ah [14] con la cinética exotérmica de descomposición de celdas NMC111 [6].
 
-El fenómeno de transporte corresponde a conducción de calor 1-D transiente en un medio sólido heterogéneo, con generación química exotérmica no lineal y disipación superficial por convección y radiación. El evento se inicia mediante un abuso térmico en la cara frontal ($x = 0$), aplicando un flujo de calor constante $q_1 = 20\text{ kW/m}^2$ durante $t_{\text{heat}} = 600\text{ s}$ (10 min), representativo de una exposición transitoria a fuego [17]. Al apagar la fuente externa, el calor reactivo se propaga de forma axial a través de celdas y aislantes mientras se disipa hacia el ambiente ($T_\infty$) por el extremo derecho ($x = L$) y las cuatro caras laterales expuestas.
+El fenómeno de transporte modelado corresponde a conducción de calor 1-D transiente en un medio sólido heterogéneo, con generación química exotérmica no lineal y disipación superficial por convección y radiación. El evento se inicia mediante un abuso térmico en la cara frontal ($x = 0$), aplicando un flujo de calor constante $q_1 = 20\text{ kW/m}^2$ durante $t_{\text{heat}} = 600\text{ s}$ (10 min), representativo de una exposición transitoria a fuego [17]. Al apagar la fuente externa, el calor reactivo se propaga de forma axial a través de celdas y aislantes mientras se disipa hacia el ambiente ($T_\infty$) por el extremo derecho ($x = L$) y las cuatro caras laterales expuestas.
 
 ### Justificación del modelo 1-D transiente y supuestos adoptados
 
-* **Validez de la aproximación 1-D:** Las celdas prismáticas presentan una estructura térmica laminar con conductividad en el plano transversal ($k_{y-z} = \SI{20,0}{\watt\per\meter\per\kelvin}$) muy superior a la conductividad en la dirección del espesor ($k_x = \SI{1,2}{\watt\per\meter\per\kelvin}$ [14]. Con $h = 7{,}5\text{ W/(m}^2\cdot\text{K)}$ y $l_0 = W/2 = 0{,}0875\text{ m}$, el número de Biot transversal es $\mathrm{Bi}_{y-z} = h l_0 / k_{y-z} = 0{,}0328 \ll 0{,}1$, lo que valida despreciar gradientes en $y$ y $z$ frente a la variación axial en $x$ [18].
+* **Validez de la aproximación 1-D:** Las celdas prismáticas presentan una estructura térmica laminar con conductividad en el plano transversal ($k_{y-z} = 20{,}0\text{ W/m\cdot\text{K)}$) muy superior a la conductividad en la dirección del espesor ($k_x = \SI{1,2}{\watt\per\meter\per\kelvin}$ [14]. Con $h = 7{,}5\text{ W/(m}^2\cdot\text{K)}$ y $l_0 = W/2 = 0{,}0875\text{ m}$, el número de Biot transversal es $\mathrm{Bi}_{y-z} = h l_0 / k_{y-z} = 0{,}0328 \ll 0{,}1$, lo que valida despreciar gradientes en $y$ y $z$ frente a la variación axial en $x$ [18].
 * **Naturaleza transiente:** Con $\alpha_c = k_x/(\rho_c c_{p,c}) = 4{,}81\times 10^{-7}\text{ m}^2\text{/s}$, el tiempo difusivo en una celda es $t_{\text{dif}} \sim L_c^2/\alpha_c \approx 5{,}2\times 10^3\text{ s}$ (~86 min), mientras que sobre 150 °C las reacciones exotérmicas ocurren en segundos ($t_{\text{rx}} \ll t_{\text{dif}}$), impidiendo asumir estado estacionario.
-* **Medio sólido sin transferencia de masa:** Se desprecian la convección interna, el venteo y la combustión de gases, así como las deformaciones estructurales.
+* **Medio sólido sin transferencia de masa:** Se desprecian la convección interna, la liberación y combustión de gases, así como las deformaciones estructurales.
 * **Contacto térmico ideal:** Se desprecia la resistencia térmica de contacto en las interfaces celda–aislante.
-* **Propiedades termofísicas:** $\rho_c$, $c_{p,c}$, $k_x$, $\rho_{\text{ais}}$ y $c_{p,\text{ais}}$ se asumen constantes; en cambio, la conductividad de la fibra cerámica se modela dependiente de la temperatura, $k_{\text{ais}}(T)$, interpolando linealmente datos de fabricante entre 200 °C y 1200 °C ($0{,}05\text{–}0{,}22\text{ W/(m}\cdot\text{K)}$) [15, 16].
-* **Cinética exotérmica simplificada:** Tres reacciones paralelas de primer orden tipo Arrhenius (descomposición de la capa SEI, reacción ánodo–electrolito y descomposición del cátodo NMC) [6], ponderadas por la fracción másica reactiva efectiva $w_j$.
-* **Pérdidas laterales y radiación de cuerpo gris:** Por cumplirse $\mathrm{Bi}_{y-z} \ll 0{,}1$, el enfriamiento por las cuatro caras periféricas se incorpora como sumidero volumétrico proporcional a $A_V = 2(W+H)/(WH) = 23{,}55\text{ m}^{-1}$, con coeficiente convectivo efectivo constante $h$ y radiación de cuerpo gris ($\alpha_{\text{rad}} = \varepsilon$, con $\varepsilon_c = 0{,}32$ [19] y $\varepsilon_{\text{ais}} = 0{,}40$ [20]).
+* **Propiedades termofísicas:** $\rho_c$, $c_{p,c}$, $k_x$, $\rho_{\text{ais}}$ y $c_{p,\text{ais}}$ se asumen constantes. En cambio, la conductividad de la fibra cerámica se modela dependiente de la temperatura, $k_{\text{ais}}(T)$, interpolando linealmente datos del fabricante entre 200 °C y 1200 °C ($0{,}05\text{–}0{,}22\text{ W/(m}\cdot\text{K)}$) [15, 16].
+* **Cinética exotérmica simplificada:** Tres reacciones paralelas de primer orden tipo Arrhenius: descomposición de la capa SEI (interfase sólido-electrolito), reacción ánodo–electrolito y descomposición del cátodo NMC [6], ponderadas por la fracción másica reactiva efectiva $w_j$.
+* **Pérdidas laterales y radiación de cuerpo gris:** Por cumplirse $\mathrm{Bi}_{y-z} \ll 0{,}1$, el enfriamiento por las cuatro caras periféricas se incorpora como un sumidero volumétrico proporcional a $A_V = 2(W+H)/(WH) = 23{,}55\text{ m}^{-1}$, con coeficiente convectivo efectivo constante $h$ y radiación de cuerpo gris ($\alpha_{\text{rad}} = \varepsilon$, con $\varepsilon_c = 0{,}32$ [19] y $\varepsilon_{\text{ais}} = 0{,}40$ [20]).
 
 ### Ecuaciones gobernantes, condiciones iniciales y de borde
 
@@ -131,20 +131,20 @@ El siguiente diagrama resume los dominios sólidos ($\Omega_{\text{celda}}$ y $\
 
 El sistema acoplado (una EDP parabólica no lineal con conductividad variable por tramos + tres EDO rígidas de Arrhenius por nodo) se resolvió mediante el método explícito de diferencias finitas **FTCS** (*Forward Time–Centered Space*), de orden $\mathcal{O}(\Delta t, \Delta x^2)$ en regiones homogéneas.
 
-Su elección es adecuada para el fenómeno estudiado por cuatro razones principales:
-1. **Tratamiento directo de no linealidades:** Al evaluar explícitamente $T^4$ (radiación), $k_{\text{ais}}(T)$ y la cinética de Arrhenius en el nivel temporal $m$, se evita resolver sistemas algebraicos no lineales iterativos (p. ej. Newton–Raphson) en cada paso de tiempo.
-2. **Acoplamiento limpio con medios heterogéneos:** La formulación en forma conservativa con conductividades en puntos medios ($k_{i\pm 1/2}$) garantiza continuidad de flujo de calor a través de las interfaces celda–aislante sin introducir oscilaciones espurias.
-3. **Resolución de la rigidez química:** La actualización exponencial exacta de $\alpha_{j,i}$ evita que los altos factores preexponenciales de Arrhenius produzcan sobrepasos no físicos ($\alpha_j > 1$) durante el salto térmico.
-4. **Eficiencia computacional:** En 1-D vectorizado con `NumPy`, simular 2 horas físicas con $\Delta x = 0{,}5\text{ mm}$ toma pocos segundos, permitiendo barridos paramétricos exhaustivos de diseño imposibles de ejecutar rápidamente en CFD+FEM 3-D [13].
+La elección es adecuada para el fenómeno estudiado por las siguientes razones principales:
+1. **Tratamiento directo de no linealidades:** Al evaluar explícitamente $T^4$ (radiación), $k_{\text{ais}}(T)$ y la cinética de Arrhenius en el nivel temporal $m$, se evita resolver sistemas no lineales iterativos según cada paso de tiempo.
+2. **Eficiencia computacional:** En 1-D vectorizado con `NumPy`, simular 2 horas físicas con $\Delta x = 0{,}5\text{ mm}$ toma pocos segundos, permitiendo barridos paramétricos exhaustivos de diseño imposibles de ejecutar rápidamente en CFD+FEM 3-D [13].
+3. **Acoplamiento limpio con medios heterogéneos:** La formulación en forma conservativa con conductividades en puntos medios ($k_{i\pm 1/2}$) garantiza continuidad de flujo de calor a través de las interfaces celda–aislante sin introducir oscilaciones espurias.
+4. **Resolución de la rigidez química:** La actualización exponencial exacta de $\alpha_{j,i}$ evita que los altos factores preexponenciales de Arrhenius produzcan sobrepasos no físicos ($\alpha_j > 1$) durante el salto térmico.
 
 ### 5.2 Discretización término a término
 
-Se construye una malla espacial uniforme de $N_x = \operatorname{round}(L / \Delta x_{\text{obj}}) + 1$ nodos $x_i = i\,\Delta x$ ($i = 0, \dots, N_x - 1$) con paso uniforme $\Delta x = L / (N_x - 1)$. Al elegir $\Delta x$ divisor exacto de $L_c = 50\text{ mm}$ y $e_{\text{ais}} \ge 1\text{ mm}$, las interfaces celda–aislante coinciden exactamente con nodos de la malla.
+Se construye una malla espacial uniforme de $N_x = \operatorname{round}(L / \Delta x_{\text{obj}}) + 1$ nodos $x_i = i\,\Delta x$ ($i = 0, \dots, N_x - 1$) con paso uniforme $\Delta x = L / (N_x - 1)$. Al elegir $\Delta x$ como divisor exacto de $L_c = 50\text{ mm}$ y $e_{\text{ais}} \ge 1\text{ mm}$, las interfaces celda–aislante coinciden exactamente con nodos de la malla.
 
 1. **Propiedades en medio heterogéneo e interfaces:**  
    Cada intervalo $[x_i, x_{i+1}]$ se clasifica como celda o aislante evaluando su punto medio $x_{i+1/2}$. La fracción local de celda en cada nodo interior se define como el promedio de sus dos semintervalos adyacentes:
    $$\mu_i = \frac{1}{2}\big(\mathbb{I}_{i-1/2} + \mathbb{I}_{i+1/2}\big) \in \{0,\; 0{,}5,\; 1\}$$
-   Con esto se obtienen las propiedades nodales $(\rho c_p)_i = \mu_i \rho_c c_{p,c} + (1-\mu_i)\rho_{\text{ais}} c_{p,\text{ais}}$ y $\varepsilon_i = \mu_i \varepsilon_c + (1-\mu_i)\varepsilon_{\text{ais}}$, mientras que la conductividad se evalúa en puntos medios:
+   Así, se obtienen propiedades por nodo $(\rho c_p)_i = \mu_i \rho_c c_{p,c} + (1-\mu_i)\rho_{\text{ais}} c_{p,\text{ais}}$ y $\varepsilon_i = \mu_i \varepsilon_c + (1-\mu_i)\varepsilon_{\text{ais}}$, mientras que la conductividad se evalúa en puntos medios:
    $$k_{i+1/2}^m = \begin{cases} k_x, & x_{i+1/2} \in \Omega_{\text{celda}} \\ k_{\text{ais}}\!\left(\tfrac{1}{2}(T_i^m + T_{i+1}^m)\right), & x_{i+1/2} \in \Omega_{\text{ais}} \end{cases}$$
 
 2. **Término acumulativo (diferencia progresiva en el tiempo):**
@@ -175,11 +175,11 @@ Se construye una malla espacial uniforme de $N_x = \operatorname{round}(L / \Del
 
 ### 5.3 Estabilidad de Von Neumann y paso temporal dinámico
 
-Para difusión pura homogénea, el análisis de estabilidad de Von Neumann evalúa el factor de amplificación $G(\beta) = 1 - 4r\sin^2(\beta/2)$ para cada modo espacial $\beta \in [0,\pi]$, donde $r = \alpha\,\Delta t / \Delta x^2$ es el número de Fourier de malla. La condición $\vert{}G(\beta)\vert{} \le 1$ impone el límite clásico $r \le 0{,}5$.
+Para difusión pura homogénea, el análisis de estabilidad de Von Neumann evalúa el factor de amplificación $G(\beta) = 1 - 4r\sin^2(\beta/2)$ para cada modo espacial $\beta \in [0,\pi]$, donde $r = \alpha\,\Delta t / \Delta x^2$ es el número de Fourier de malla. La condición $\vert{}G(\beta)\vert{} \le 1$ impone el límite estándar $r \le 0{,}5$.
 
 ![Análisis de estabilidad de Von Neumann](figuras/Estabilidad_Von_Neumann.png)
 
-Al incorporar conductividad heterogénea variable $k(x,T)$ y pérdidas superficiales linealizadas $h_{\text{eff},i} = A_V\big(h + 4\sigma\varepsilon_i (T_i^m)^3\big)$, el solver generaliza esta condición exigiendo la positividad del coeficiente diagonal ($b_i^m \ge 0$, verificado en ejecución con `assert b.min() >= 0`) y actualiza dinámicamente $\Delta t$ cada 100 iteraciones:
+Al incorporar conductividad no homogénea variable $k(x,T)$ y pérdidas superficiales linealizadas $h_{\text{eff},i} = A_V\big(h + 4\sigma\varepsilon_i (T_i^m)^3\big)$, se generaliza esta condición exigiendo la no negatividad del coeficiente diagonal ($b_i^m \ge 0$, verificado en el código con `assert b.min() >= 0`) y actualizando $\Delta t$ cada 100 iteraciones:
 
 $$\Delta t_{\max} = \min_{i} \left(\frac{(\rho c_p)_i\,\Delta x^2}{k_{i-1/2} + k_{i+1/2} + h_{\text{eff},i}\,\Delta x^2}\right), \qquad \Delta t = 0{,}70\,\Delta t_{\max}$$
 
@@ -191,8 +191,8 @@ $$\Delta t_{\max} = \min_{i} \left(\frac{(\rho c_p)_i\,\Delta x^2}{k_{i-1/2} + k
 
 La convergencia numérica se evaluó en un escenario exigente con propagación efectiva a la celda 2 ($N = 5$ celdas, $e_{\text{ais}} = 1\text{ mm}$, $h = 7{,}5\text{ W/(m}^2\cdot\text{K)}$, $T_\infty = 30{,}4\text{ °C}$, $t = 25\text{ min}$).
 
-* **Variables de salida comparadas:** perfil final $T(x)$, temperatura máxima $T_{\max}$ y tiempo de ignición de la celda 2 ($t_{\text{ign}}$ C2, criterio $T > 200\text{ °C}$).
-* **Criterio de convergencia adoptado:** $\text{RMSE} < 1{,}0\text{ K}$ sobre el perfil $T(x)$ interpolado respecto de la resolución más fina y variación de $t_{\text{ign}}$ C2 $< 0{,}5\text{ min}$.
+* Se comparan las variables de salida del perfil final $T(x)$, la temperatura máxima $T_{\max}$ y el tiempo de ignición de la celda 2 ($t_{\text{ign}}$ C2, criterio $T > 200\text{ °C}$).
+* Se adopta el criterio de convergencia $\text{RMSE} < 1{,}0\text{ K}$ sobre el perfil $T(x)$, interpolado respecto de la resolución más fina y variación de $t_{\text{ign}}$ C2 $< 0{,}5\text{ min}$.
 
 **Convergencia temporal** (fijando $\Delta x = 0{,}50\text{ mm}$, referencia `factor_dt = 0.25`):
 
@@ -213,15 +213,15 @@ La convergencia numérica se evaluó en un escenario exigente con propagación e
 
 ![Independencia de grilla espacial](figuras/Independencia_grilla_espacial.png)
 
-**Conclusión de discretización:** Se adopta **$\Delta x = 0{,}50\text{ mm}$** con **`factor_dt = 0.70`**. Al refinar de $1{,}00$ a $0{,}50\text{ mm}$, el error máximo cae un 67,2% (de $7{,}83\text{ K}$ a $2{,}57\text{ K}$, menor al 0,7% del salto térmico), el RMSE se ubica bajo $1\text{ K}$ ($0{,}90\text{ K}$) y $t_{\text{ign}}$ C2 varía apenas $0{,}17\text{ min}$. Refinar a $0{,}25\text{ mm}$ multiplicaría por $8\times$ el costo computacional ($\Delta t \propto \Delta x^2$ y $N_x \propto 1/\Delta x$) sin cambios relevantes en las métricas físicas.
+Finalmente, se adopta **$\Delta x = 0{,}50\text{ mm}$** con **`factor_dt = 0.70`**. Al refinar de $1{,}00$ a $0{,}50\text{ mm}$, el error máximo cae un 67,2% (de $7{,}83\text{ K}$ a $2{,}57\text{ K}$, menor al 0,7% del salto térmico), el RMSE se ubica bajo $1\text{ K}$ ($0{,}90\text{ K}$) y $t_{\text{ign}}$ C2 varía apenas $0{,}17\text{ min}$. Refinar a $0{,}25\text{ mm}$ multiplicaría por aproximadamente $8\times$ el costo computacional ($\Delta t \propto \Delta x^2$ y $N_x \propto 1/\Delta x$) sin cambios relevantes en las métricas físicas.
 
 ### 6.2 Validación analítica (sólido semi-infinito)
 
-Desactivando reacciones, pérdidas y aislantes en `FTCS()`, se contrastó el solver frente a la solución exacta de conducción 1-D en un sólido semi-infinito con flujo constante $q_0 = 5\text{ kW/m}^2$ durante $t = 300\text{ s}$ ($\delta \approx 4\sqrt{\alpha_c t} = 4{,}81\text{ cm} \ll L_x = 25\text{ cm}$), obtenida por analogía calor–masa a partir de la solución de semejanza con flux fijo [22]:
+Desactivando las reacciones, pérdidas periféricas y la presencia de aislantes en la función `FTCS()`, se contrastó la resolución implementada frente a la solución exacta de conducción 1-D en un medio sólido semi-infinito, con flujo constante $q_0 = 5\text{ kW/m}^2$ durante $t = 300\text{ s}$ ($\delta \approx 4\sqrt{\alpha_c t} = 4{,}81\text{ cm} \ll L_x = 25\text{ cm}$), obtenida por analogía calor–masa a partir de la solución de semejanza con flux másico fijo [22]:
 
 $$T(x,t) = T_0 + \frac{q_0}{k}\left[2\sqrt{\frac{\alpha_c t}{\pi}}\exp\!\left(-\frac{x^2}{4\alpha_c t}\right) - x\,\operatorname{erfc}\!\left(\frac{x}{2\sqrt{\alpha_c t}}\right)\right]$$
 
-Se obtuvo $T_{\text{num}}(0) = T_{\text{ana}}(0) = 86{,}91\text{ °C}$, con **$\text{RMSE} = 0{,}0011\text{ K}$** y error máximo de **$0{,}0055\text{ K}$** ($0{,}010\%$ de $\Delta T_{\max}$), verificando la correcta implementación numérica.
+Se obtuvo $T_{\text{num}}(0) = T_{\text{ana}}(0) = 86{,}91\text{ °C}$, con **$\text{RMSE} = 0{,}0011\text{ K}$** y error máximo de **$0{,}0055\text{ K}$** ($0{,}010\%$ de $\Delta T_{\max}$), verificando que la implementación numérica es adecuada.
 
 ![Validación analítica FTCS](figuras/Validacion_analitica_FTCS.png)
 
@@ -253,12 +253,12 @@ El notebook fue desarrollado y verificado con las siguientes versiones (compatib
    pip install numpy scipy matplotlib jupyter
    ```
 3. **Abrir y ejecutar el notebook:**
-   Abrir `simulacion_fuga_termica_baterias.ipynb` en Jupyter Notebook, JupyterLab o Visual Studio Code y seleccionar **Restart & Run All** (*Reiniciar y ejecutar todo*).
+   Abrir `Código Proyecto Grupo 9.ipynb` en Jupyter Notebook y seleccionar **Restart & Run All** (*Reiniciar y ejecutar todo*).
 4. **Orden de ejecución de las secciones:**
    * **Sección 1:** Importación de librerías, creación automática de la carpeta `figuras/` y registro de versiones.
-   * **Sección 2:** Definición de parámetros geométricos, climáticos (DMC), convectivo-radiativos, cinéticos y del aislante.
-   * **Sección 3:** Definición de las funciones del solver FTCS y utilidades de postprocesamiento.
-   * **Sección 4:** Ejecución de simulaciones paramétricas (espesor de aislante, cinética, coeficiente $h$, grilla combinada y escenarios climáticos de Chile).
+   * **Sección 2:** Definición de parámetros geométricos, climáticos, de convección, radiación, cinéticos y del aislante.
+   * **Sección 3:** Definición de las funciones de la resolución FTCS.
+   * **Sección 4:** Ejecución de simulaciones paramétricas (espesor de aislante, progresión de la cinética, coeficiente $h$, grilla combinada y escenarios climáticos nacionales).
    * **Sección 5:** Independencia de grilla temporal y espacial, análisis de Von Neumann y validación analítica.
 
 Todas las figuras se guardan automáticamente en la carpeta `figuras/` sin requerir modificaciones de rutas ni parámetros.
@@ -268,12 +268,12 @@ Todas las figuras se guardan automáticamente en la carpeta `figuras/` sin reque
 | Función | Rol dentro de la simulación |
 | :--- | :--- |
 | `k_aislante_T(T)` | Interpola linealmente la conductividad térmica del aislante $k_{\text{ais}}(T)$ [W/(m·K)]. |
-| `inicializar_sistema(...)` | Genera la malla uniforme `x_nodes`, la máscara de intervalos de celda `cel_int`, la fracción local `mu` y la máscara reactiva `mask`. |
+| `inicializar_sistema(...)` | Genera la malla uniforme `x_nodes`, la máscara de intervalos de celda `cel_int`, la fracción local `mu` y la máscara de reacción `mask`. |
 | `coeficientes(...)` | Evalúa propiedades efectivas en nodos/puntos medios, calcula $\Delta t_{\max}$ dinámico y retorna los coeficientes FTCS `a, b, c, d`. |
 | `Reaccion(...)` | Actualiza las conversiones químicas $\alpha_j$ (ánodo, cátodo, SEI) por integración exponencial exacta. |
-| `CI(Nx, T_inf)` | Inicializa el perfil uniforme de temperatura $T_\infty$ y conversiones nulas. |
-| `CB(...)` | Aplica las condiciones de borde de segundo orden en $x = 0$ (flujo de abuso) y $x = L$ (convección + radiación). |
-| `FTCS(...)` | Integrador temporal principal; ejecuta el ciclo explícito, verifica estabilidad (`assert b.min() >= 0`) y guarda resultados cada `write_interval`. |
+| `CI(Nx, T_inf)` | Inicializa el perfil uniforme de temperatura $T_\infty$ con conversiones nulas (condiciones iniciales). |
+| `CB(...)` | Aplica las condiciones de borde de segundo orden en $x = 0$ (flujo de abuso térmico) y $x = L$ (convección + radiación). |
+| `FTCS(...)` | Integrador temporal principal; ejecuta el ciclo explícito, verifica la estabilidad (`assert b.min() >= 0`) y guarda resultados cada `write_interval`. |
 | `calcular_tiempos_ignicion(...)` | Calcula el tiempo de ignición ($T > 200\text{ °C}$) y $T_{\max}$ en el centro geométrico de cada celda. |
 
 ---
@@ -291,13 +291,13 @@ Todas las figuras se guardan automáticamente en la carpeta `figuras/` sin reque
 
 ![Evolución espacio-temporal por espesor de aislante](figuras/Evolucion_perfil_incendio_espesor_aislante.png)
 
-*Implicancia física y sustentable:* Conforme a la ley de Fourier, aumentar el espesor de fibra cerámica eleva la resistencia conductiva entre celdas. Pasar de 1 mm a 2 mm retrasa la ignición de la segunda celda en **27,8 min** (superando ampliamente el margen de 5 min de UN GTR No. 20 [6]), mientras que **3 mm contiene completamente el fallo en la celda 1**, evitando el 80–90% de la energía exotérmica y emisiones tóxicas potenciales del módulo.
+Se valida la situación física y la importancia en temas de sustentabilidad: Conforme a la ley de Fourier, aumentar el espesor de fibra cerámica eleva la resistencia conductiva entre celdas. Pasar de 1 mm a 2 mm retrasa la ignición de la segunda celda en 27,8 min (superando ampliamente el margen exigido de 5 min [6]), mientras que un espesor de 3 mm contiene completamente el fallo en la celda 1, evitando el 80–90% de la energía exotérmica y las emisiones tóxicas potenciales del módulo.
 
-### 8.2 Sinergia entre aislamiento y enfriamiento convectivo (5 celdas, 90 min)
+### 8.2 Efecto simultáneo de aislamiento y enfriamiento convectivo (5 celdas, 90 min)
 
 ![Celdas comprometidas según espesor y convección](figuras/Celdas_incendiadas_vs_espesor.png)
 
-*Implicancia física:* Con convección natural ($h = 5{,}0\text{–}7{,}5\text{ W/(m}^2\cdot\text{K)}$), la contención total en la celda 1 requiere **3 mm** de aislante (reducción del 80% de celdas comprometidas frente a 1 mm), sin mejora adicional al pasar a 5 mm. En cambio, con convección forzada moderada ($h = 15{,}0\text{ W/(m}^2\cdot\text{K)}$), basta **2 mm** para contener la cascada, reduciendo volumen y masa del paquete.
+Se concluye una implicancia física relevante: Con convección natural ($h = 5{,}0\text{–}7{,}5\text{ W/(m}^2\cdot\text{K)}$), la contención total en la celda 1 requiere 3 mm de aislante (reducción del 80% de celdas comprometidas frente a 1 mm), sin mejora adicional al pasar a 5 mm. En cambio, con convección forzada moderada ($h = 15{,}0\text{ W/(m}^2\cdot\text{K)}$), basta 2 mm para contener la propagación en cadena, reduciendo volumen y masa del paquete.
 
 ### 8.3 Impacto de los escenarios climáticos de Chile (5 celdas, 1 mm, 60 min)
 
@@ -312,24 +312,24 @@ Todas las figuras se guardan automáticamente en la carpeta `figuras/` sin reque
 
 ![Escenarios climáticos de Chile en celda 2](figuras/Escenarios_climaticos_Chile_celda2.png)
 
-*Implicancia física:* Entre la mínima estival de Punta Arenas y una ola de calor extrema en Santiago, el menor gradiente de enfriamiento y la mayor temperatura inicial adelantan la ignición de la celda 2 en **25,5 min** (de 39,67 a 14,17 min) y elevan las celdas comprometidas en una hora de 3 a 5, evidenciando la necesidad de dimensionar protecciones térmicas según el clima más severo de cada zona del país.
+Es posible observar que entre la temperatura mínima de Punta Arenas y una ola de calor extrema en Santiago, el menor gradiente de enfriamiento y la mayor temperatura inicial adelantan la ignición de la celda 2 en 25,5 min, y elevan las celdas comprometidas en una hora de 3 a 5, evidenciando la necesidad de dimensionar protecciones térmicas según el clima más severo en cada zona del país.
 
 ### 8.4 Catálogo de archivos en `figuras/`
 
 | Archivo | Contenido principal |
 | :--- | :--- |
-| `figuras/esquema_sistema.png` | Diagrama físico del módulo 1-D con dominios, flujos, CI y CB. |
+| `figuras/esquema_sistema.png` | Diagrama físico del módulo 1-D con dominios, flujos, condiciones iniciales y de borde. |
 | `figuras/Evolucion_perfil_incendio_espesor_aislante.png` | Mapas espacio-temporales $T(x,t)$ para 1, 2, 3 y 5 mm (10 celdas, 120 min). |
 | `figuras/Perfil_espacial_final_espesor_aislante.png` | Perfiles espaciales $T(x)$ en $t = 120\text{ min}$ según espesor de aislante. |
-| `figuras/Evolucion_temperatura_y_reacciones_celdas.png` | Acoplamiento temperatura y conversiones $\alpha_j$ en celdas 1, 2 y 5 ($e_{\text{ais}} = 1\text{ mm}$). |
+| `figuras/Evolucion_temperatura_y_reacciones_celdas.png` | Acoplamiento entre temperatura y conversiones $\alpha_j$ en celdas 1, 2 y 5 ($e_{\text{ais}} = 1\text{ mm}$). |
 | `figuras/Evolucion_perfil_incendio_hconv.png` | Sensibilidad de $T(x,t)$ frente a $h \in [5, 100]\text{ W/(m}^2\cdot\text{K)}$ (5 celdas, 1 mm). |
 | `figuras/Grilla_T_xt_espesor_vs_hconv.png` | Matriz $3\times 3$ combinando $e_{\text{ais}} \in \{1,2,3\}\text{ mm}$ y $h \in \{5;\;7{,}5;\;15\}\text{ W/(m}^2\cdot\text{K)}$. |
-| `figuras/Retraso_ignicion_celdas.png` | Tiempos de ignición celda a celda ($T > 200\text{ °C}$) por régimen convectivo. |
+| `figuras/Retraso_ignicion_celdas.png` | Tiempos de ignición celda a celda ($T > 200\text{ °C}$) según el régimen convectivo. |
 | `figuras/Celdas_incendiadas_vs_espesor.png` | Número total de celdas comprometidas en 90 min según $e_{\text{ais}}$ y $h$. |
-| `figuras/Escenarios_climaticos_Chile_celda2.png` | Temperatura en el centro de la celda 2 bajo seis climas chilenos (DMC). |
+| `figuras/Escenarios_climaticos_Chile_celda2.png` | Temperatura en el centro de la celda 2 bajo seis condiciones climáticas chilenas. |
 | `figuras/Independencia_grilla_espacial.png` | Comparación de perfiles $T(x)$ para $\Delta x = 1{,}00;\; 0{,}50\text{ y }0{,}25\text{ mm}$. |
 | `figuras/Estabilidad_Von_Neumann.png` | Factor de amplificación $\|G(\beta)\|$ para distintos números de Fourier de malla $r$. |
-| `figuras/Validacion_analitica_FTCS.png` | Contraste entre FTCS y solución analítica semi-infinita ($t = 300\text{ s}$). |
+| `figuras/Validacion_analitica_FTCS.png` | Contraste entre resolución numérica FTCS y solución analítica en medio semi-infinito ($t = 300\text{ s}$). |
 
 ---
 
