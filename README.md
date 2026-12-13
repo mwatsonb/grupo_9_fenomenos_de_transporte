@@ -111,7 +111,7 @@ $$\text{CB2 }(x = L):\quad -\left.k\frac{\partial T}{\partial x}\right\vert{}_{x
 | $\Delta H_r$ (ánodo, cátodo, SEI) | Entalpías de reacción | 1714; 790; 257 | kJ/kg | [6] |
 | $w_r$ (ánodo, cátodo, SEI) | Fracciones másicas reactivas efectivas | 0,1380; 0,3379; 0,0276 | — | [6] |
 | $q_1, t_{\text{heat}}$ | Flujo y duración de abuso térmico ($x=0$) | 20; 600 | kW/m²; s | [17] |
-| $h$ | Coeficiente convectivo efectivo (sensib. 5–100) | 7,5 | W/(m²·K) | [19, 20] |
+| $h$ | Coeficiente convectivo efectivo (en análisis de sensib. 5–100) | 7,5 | W/(m²·K) | [19, 20] |
 | $T_\infty$ | Temperatura ambiente base (máx. Santiago) | 30,4 (extrema: 35,6) | °C | [11, 12] |
 | $R, \sigma$ | Constantes universales de gases y Stefan–Boltzmann | 8,314; $5{,}670\times 10^{-8}$ | J/(mol·K); W/(m²·K⁴) | [21] |
 
