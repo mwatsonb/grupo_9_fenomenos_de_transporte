@@ -24,7 +24,7 @@
 
 ## 1. Descripción general del proyecto
 
-Las baterías de ion-litio se han consolidado como la tecnología dominante de almacenamiento electroquímico en aplicaciones de alta densidad energética, impulsando más de 20 millones de vehículos eléctricos vendidos a nivel mundial en 2025 [1]. Sin embargo, su elevada densidad energética y el uso de electrolitos inflamables conllevan riesgos severos de seguridad operativa [2], encabezados por el embalamiento o fuga térmica (*thermal runaway*). Este fenómeno ocurre cuando la tasa de generación interna de calor supera la capacidad de disipación al entorno, acelerando reacciones exotérmicas internas que pueden destruir la celda afectada y propagar el fallo en cadena hacia las celdas adyacentes [2, 3]. Además de los riesgos directos para ocupantes y equipos de emergencia, como evidencian eventos de ignición retardada durante el remolque de vehículos eléctricos [4], la combustión de celdas libera gases tóxicos y corrosivos ($\mathrm{HF}$, $\mathrm{HCN}$, $\mathrm{CO}$) y residuos metálicos ($\mathrm{Ni}$, $\mathrm{Co}$, $\mathrm{Mn}$, $\mathrm{Li}$) que contaminan suelos, agua y aire [5, 6]. Frente a ello, el reglamento global UN GTR No. 20 exige al menos 5 minutos de advertencia previa a condiciones peligrosas en cabina [6].
+Las baterías de ion-litio se han consolidado como la tecnología dominante de almacenamiento electroquímico en aplicaciones de alta densidad energética, impulsando más de 20 millones de vehículos eléctricos vendidos a nivel mundial en 2025 [1]. Sin embargo, su elevada densidad energética y el uso de electrolitos inflamables conllevan riesgos severos de seguridad operativa [2], encabezados por el embalamiento o fuga térmica (*thermal runaway*). Este fenómeno ocurre cuando la tasa de generación interna de calor supera la capacidad de disipación al entorno, acelerando reacciones exotérmicas internas que pueden destruir la celda afectada y propagar el fallo en cadena hacia las celdas adyacentes [2, 3]. Además de los riesgos directos para ocupantes y equipos de emergencia, como evidencian eventos de ignición retardada durante el remolque de vehículos eléctricos [4], la combustión de celdas libera gases tóxicos y corrosivos ($\mathrm{HF}$, $\mathrm{HCN}$, $\mathrm{CO}$) y residuos metálicos ($\mathrm{Ni}$, $\mathrm{Co}$, $\mathrm{Mn}$, $\mathrm{Li}$) que contaminan suelos, agua y aire [5, 6]. Frente a ello, el Reglamento Técnico Global (GTR) N.º 20 de la ONU exige al menos 5 minutos de advertencia previa a condiciones peligrosas en cabina [6].
 
 ### Relevancia y sustentabilidad en el contexto chileno
 
@@ -69,14 +69,14 @@ El fenómeno de transporte modelado corresponde a conducción de calor 1-D trans
 
 ### Justificación del modelo 1-D transiente y supuestos adoptados
 
-* **Validez de la aproximación 1-D:** Las celdas prismáticas presentan una estructura térmica laminar con conductividad en el plano transversal ($k_{y-z} = 20{,}0\text{ W/m\cdot\text{K)}$) muy superior a la conductividad en la dirección del espesor ($k_x = \SI{1,2}{\watt\per\meter\per\kelvin}$ [14]. Con $h = 7{,}5\text{ W/(m}^2\cdot\text{K)}$ y $l_0 = W/2 = 0{,}0875\text{ m}$, el número de Biot transversal es $\mathrm{Bi}_{y-z} = h l_0 / k_{y-z} = 0{,}0328 \ll 0{,}1$, lo que valida despreciar gradientes en $y$ y $z$ frente a la variación axial en $x$ [18].
+* **Validez de la aproximación 1-D:** Las celdas prismáticas presentan una estructura térmica laminar con conductividad en el plano transversal ($k_{y-z} = 20{,}0\,\mathrm{W/(m\cdot K)}$) muy superior a la conductividad en la dirección del espesor ($k_x = 1{,}2\,\mathrm{W/(m\cdot K)}$) [14]. Con $h = 7{,}5\,\mathrm{W/(m^2\cdot K)}$ y $l_0 = W/2 = 0{,}0875\,\mathrm{m}$, el número de Biot transversal es $\mathrm{Bi_{y-z}} = h l_0 / k_{y-z} = 0{,}0328 \ll 0{,}1$, lo que valida despreciar gradientes en $y$ y $z$ frente a la variación axial en $x$ [18].
 * **Naturaleza transiente:** Con $\alpha_c = k_x/(\rho_c c_{p,c}) = 4{,}81\times 10^{-7}\text{ m}^2\text{/s}$, el tiempo difusivo en una celda es $t_{\text{dif}} \sim L_c^2/\alpha_c \approx 5{,}2\times 10^3\text{ s}$ (~86 min), mientras que sobre 150 °C las reacciones exotérmicas ocurren en segundos ($t_{\text{rx}} \ll t_{\text{dif}}$), impidiendo asumir estado estacionario.
 * **Medio sólido sin transferencia de masa:** Se desprecian la convección interna, la liberación y combustión de gases, así como las deformaciones estructurales.
 * **Contacto térmico ideal:** Se desprecia la resistencia térmica de contacto en las interfaces celda–aislante.
 * **Propiedades termofísicas:** $\rho_c$, $c_{p,c}$, $k_x$, $\rho_{\text{ais}}$ y $c_{p,\text{ais}}$ se asumen constantes. En cambio, la conductividad de la fibra cerámica se modela dependiente de la temperatura, $k_{\text{ais}}(T)$, interpolando linealmente datos del fabricante entre 200 °C y 1200 °C ($0{,}05\text{–}0{,}22\text{ W/(m}\cdot\text{K)}$) [15, 16].
 * **Cinética exotérmica simplificada:** Tres reacciones paralelas de primer orden tipo Arrhenius: descomposición de la capa SEI (interfase sólido-electrolito), reacción ánodo–electrolito y descomposición del cátodo NMC [6], ponderadas por la fracción másica reactiva efectiva $w_j$.
-* **Pérdidas laterales y radiación de cuerpo gris:** Por cumplirse $\mathrm{Bi}_{y-z} \ll 0{,}1$, el enfriamiento por las cuatro caras periféricas se incorpora como un sumidero volumétrico proporcional a $A_V = 2(W+H)/(WH) = 23{,}55\text{ m}^{-1}$, con coeficiente convectivo efectivo constante $h$ y radiación de cuerpo gris ($\alpha_{\text{rad}} = \varepsilon$, con $\varepsilon_c = 0{,}32$ [19] y $\varepsilon_{\text{ais}} = 0{,}40$ [20]).
-
+* **Pérdidas laterales y radiación de cuerpo gris:** Por cumplirse $\mathrm{Bi_{y-z}} \ll 0{,}1$, el enfriamiento por las cuatro caras periféricas se incorpora como un sumidero volumétrico proporcional a $A_V = 2(W+H)/(WH) = 23{,}55\,\mathrm{m}^{-1}$, con coeficiente convectivo efectivo constante $h$ y radiación de cuerpo gris ($\alpha_{\mathrm{rad}} = \varepsilon$, con $\varepsilon_c = 0{,}32$ [19] y $\varepsilon_{\mathrm{ais}} = 0{,}40$ [20]).
+  
 ### Ecuaciones gobernantes, condiciones iniciales y de borde
 
 El balance diferencial de energía para $T(x,t)$ en el dominio $x \in [0, L]$ con $L = N L_c + (N-1)e_{\text{ais}}$ es:
@@ -139,39 +139,80 @@ La elección es adecuada para el fenómeno estudiado por las siguientes razones 
 
 ### 5.2 Discretización término a término
 
-Se construye una malla espacial uniforme de $N_x = \operatorname{round}(L / \Delta x_{\text{obj}}) + 1$ nodos $x_i = i\,\Delta x$ ($i = 0, \dots, N_x - 1$) con paso uniforme $\Delta x = L / (N_x - 1)$. Al elegir $\Delta x$ como divisor exacto de $L_c = 50\text{ mm}$ y $e_{\text{ais}} \ge 1\text{ mm}$, las interfaces celda–aislante coinciden exactamente con nodos de la malla.
+Se construye una malla espacial uniforme de $`N_x = \mathrm{round}(L / \Delta x_{\text{obj}}) + 1`$ nodos $`x_i = i\,\Delta x`$ ($`i = 0, \dots, N_x - 1`$) con paso uniforme $`\Delta x = L / (N_x - 1)`$. Al elegir $`\Delta x`$ como divisor exacto de $`L_c = 50\,\mathrm{mm}`$ y $`e_{\text{ais}} \ge 1\,\mathrm{mm}`$, las interfaces celda–aislante coinciden exactamente con nodos de la malla.
 
 1. **Propiedades en medio heterogéneo e interfaces:**  
-   Cada intervalo $[x_i, x_{i+1}]$ se clasifica como celda o aislante evaluando su punto medio $x_{i+1/2}$. La fracción local de celda en cada nodo interior se define como el promedio de sus dos semintervalos adyacentes:
-   $$\mu_i = \frac{1}{2}\big(\mathbb{I}_{i-1/2} + \mathbb{I}_{i+1/2}\big) \in \{0,\; 0{,}5,\; 1\}$$
-   Así, se obtienen propiedades por nodo $(\rho c_p)_i = \mu_i \rho_c c_{p,c} + (1-\mu_i)\rho_{\text{ais}} c_{p,\text{ais}}$ y $\varepsilon_i = \mu_i \varepsilon_c + (1-\mu_i)\varepsilon_{\text{ais}}$, mientras que la conductividad se evalúa en puntos medios:
-   $$k_{i+1/2}^m = \begin{cases} k_x, & x_{i+1/2} \in \Omega_{\text{celda}} \\ k_{\text{ais}}\!\left(\tfrac{1}{2}(T_i^m + T_{i+1}^m)\right), & x_{i+1/2} \in \Omega_{\text{ais}} \end{cases}$$
+   Cada intervalo $`[x_i, x_{i+1}]`$ se clasifica como celda o aislante evaluando su punto medio $`x_{i+1/2}`$. La fracción local de celda en cada nodo interior se define como el promedio de sus dos semintervalos adyacentes:
+
+   ```math
+   \mu_i = \frac{1}{2}\big(\mathbb{I}_{i-1/2} + \mathbb{I}_{i+1/2}\big) \in \{0,\; 0{,}5,\; 1\}
+   ```
+
+   Así, se obtienen propiedades por nodo $`(\rho c_p)_i = \mu_i \rho_c c_{p,c} + (1-\mu_i)\rho_{\text{ais}} c_{p,\text{ais}}`$ y $`\varepsilon_i = \mu_i \varepsilon_c + (1-\mu_i)\varepsilon_{\text{ais}}`$, mientras que la conductividad se evalúa en puntos medios:
+
+   ```math
+   k_{i+1/2}^m = \begin{cases}
+   k_x, & x_{i+1/2} \in \Omega_{\text{celda}} \\
+   k_{\text{ais}}\!\left(\tfrac{1}{2}(T_i^m + T_{i+1}^m)\right), & x_{i+1/2} \in \Omega_{\text{ais}}
+   \end{cases}
+   ```
 
 2. **Término acumulativo (diferencia progresiva en el tiempo):**
-   $$(\rho c_p)_i \left.\frac{\partial T}{\partial t}\right\vert{}_i^m \approx (\rho c_p)_i\,\frac{T_i^{m+1} - T_i^m}{\Delta t}$$
+
+   ```math
+   (\rho c_p)_i \left.\frac{\partial T}{\partial t}\right|_{i}^{m} \approx (\rho c_p)_i\,\frac{T_i^{m+1} - T_i^m}{\Delta t}
+   ```
 
 3. **Término conductivo en forma conservativa (diferencias centradas en el espacio):**
-   $$\left.\frac{\partial}{\partial x}\!\left(k(x,T)\frac{\partial T}{\partial x}\right)\right\vert{}_i^m \approx \frac{k_{i+1/2}^m\big(T_{i+1}^m - T_i^m\big) - k_{i-1/2}^m\big(T_i^m - T_{i-1}^m\big)}{\Delta x^2}$$
+
+   ```math
+   \left.\frac{\partial}{\partial x}\!\left(k(x,T)\frac{\partial T}{\partial x}\right)\right|_{i}^{m} \approx \frac{k_{i+1/2}^m\big(T_{i+1}^m - T_i^m\big) - k_{i-1/2}^m\big(T_i^m - T_{i-1}^m\big)}{\Delta x^2}
+   ```
 
 4. **Término de generación química (integración exponencial exacta por paso):**  
-   Congelando la tasa de reacción $k_{r,j,i}^m = A_j\exp\!\left(-E_{a,j}/(R T_i^m)\right)\cdot\text{mask}_i$ durante un paso $\Delta t$, la EDO de primer orden $\frac{d\alpha_j}{dt} = k_{r,j,i}^m(1-\alpha_j)$ se integra exactamente:
-   $$\alpha_{j,i}^{m+1} = 1 - \big(1 - \alpha_{j,i}^m\big)\exp\!\big(-k_{r,j,i}^m\,\Delta t\big), \qquad \Delta\alpha_{j,i}^m = \alpha_{j,i}^{m+1} - \alpha_{j,i}^m$$
+   Congelando la tasa de reacción $`k_{r,j,i}^m = A_j\exp\!\left(-E_{a,j}/(R T_i^m)\right)\cdot\text{mask}_i`$ durante un paso $`\Delta t`$, la EDO de primer orden $`\frac{d\alpha_j}{dt} = k_{r,j,i}^m(1-\alpha_j)`$ se integra exactamente:
+
+   ```math
+   \alpha_{j,i}^{m+1} = 1 - \big(1 - \alpha_{j,i}^m\big)\exp\!\big(-k_{r,j,i}^m\,\Delta t\big), \qquad \Delta\alpha_{j,i}^m = \alpha_{j,i}^{m+1} - \alpha_{j,i}^m
+   ```
+
    La contribución térmica exacta en el paso resulta:
-   $$\Delta T_{\text{reac},i}^m = \sum_{j=1}^{3} d_{i,j}\,\Delta\alpha_{j,i}^m, \qquad d_{i,j} = \frac{\mu_i\,\rho_c\,w_j\,\Delta H_j}{(\rho c_p)_i}$$
+
+   ```math
+   \Delta T_{\text{reac},i}^m = \sum_{j=1}^{3} d_{i,j}\,\Delta\alpha_{j,i}^m, \qquad d_{i,j} = \frac{\mu_i\,\rho_c\,w_j\,\Delta H_j}{(\rho c_p)_i}
+   ```
 
 5. **Término de pérdidas laterales (convección y radiación distribuidas):**
-   $$\Delta T_{\text{pérdidas},i}^m = -\frac{\Delta t\,A_V}{(\rho c_p)_i}\Big[h\big(T_i^m - T_\infty\big) + \sigma\,\varepsilon_i\big((T_i^m)^4 - T_\infty^4\big)\Big]$$
 
-6. **Ecuación explícita de actualización en nodos interiores ($1 \le i \le N_x - 2$):**
-   $$T_i^{m+1} = a_i^m\,T_{i+1}^m + b_i^m\,T_i^m + c_i^m\,T_{i-1}^m + \sum_{j=1}^{3} d_{i,j}\,\Delta\alpha_{j,i}^m + \Delta T_{\text{pérdidas},i}^m$$
+   ```math
+   \Delta T_{\text{pérdidas},i}^m = -\frac{\Delta t\,A_V}{(\rho c_p)_i}\Big[h\big(T_i^m - T_\infty\big) + \sigma\,\varepsilon_i\big((T_i^m)^4 - T_\infty^4\big)\Big]
+   ```
+
+6. **Ecuación explícita de actualización en nodos interiores ($`1 \le i \le N_x - 2`$):**
+
+   ```math
+   T_i^{m+1} = a_i^m\,T_{i+1}^m + b_i^m\,T_i^m + c_i^m\,T_{i-1}^m + \sum_{j=1}^{3} d_{i,j}\,\Delta\alpha_{j,i}^m + \Delta T_{\text{pérdidas},i}^m
+   ```
+
    donde:
-   $$a_i^m = \frac{k_{i+1/2}^m\,\Delta t}{(\rho c_p)_i\,\Delta x^2}, \qquad c_i^m = \frac{k_{i-1/2}^m\,\Delta t}{(\rho c_p)_i\,\Delta x^2}, \qquad b_i^m = 1 - a_i^m - c_i^m$$
 
-7. **Discretización de condiciones de borde (segundo orden en el espacio):**  
-   * **En $x = 0$ (diferencia progresiva de 3 puntos):** $\left.\frac{\partial T}{\partial x}\right\vert{}_0 \approx \frac{-3T_0 + 4T_1 - T_2}{2\Delta x} = -\frac{q_1(t)}{k_{1/2}}$, despejando:
-     $$T_0^{m+1} = \frac{4T_1^{m+1} - T_2^{m+1} + 2\Delta x\,q_1(t)/k_{1/2}}{3}$$
-   * **En $x = L$ (diferencia regresiva de 3 puntos con radiación linealizada):** factorizando $T_N^4 - T_\infty^4 = (T_N + T_\infty)(T_N^2 + T_\infty^2)(T_N - T_\infty)$ mediante $h_{\text{rad}}^m = \sigma\varepsilon_c(T_N^m + T_\infty)((T_N^m)^2 + T_\infty^2)$:
-     $$T_N^{m+1} = \frac{\dfrac{4k_L}{2\Delta x}T_{N-1}^{m+1} - \dfrac{k_L}{2\Delta x}T_{N-2}^{m+1} + (h + h_{\text{rad}}^m)\,T_\infty}{h + h_{\text{rad}}^m + \dfrac{3k_L}{2\Delta x}}$$
+   ```math
+   a_i^m = \frac{k_{i+1/2}^m\,\Delta t}{(\rho c_p)_i\,\Delta x^2}, \qquad c_i^m = \frac{k_{i-1/2}^m\,\Delta t}{(\rho c_p)_i\,\Delta x^2}, \qquad b_i^m = 1 - a_i^m - c_i^m
+   ```
+
+7. **Discretización de condiciones de borde (segundo orden en el espacio):**
+
+   - **En $`x = 0`$ (diferencia progresiva de 3 puntos):** $`\left.\frac{\partial T}{\partial x}\right|_{0} \approx \frac{-3T_0 + 4T_1 - T_2}{2\Delta x} = -\frac{q_1(t)}{k_{1/2}}`$, despejando:
+
+     ```math
+     T_0^{m+1} = \frac{4T_1^{m+1} - T_2^{m+1} + 2\Delta x\,q_1(t)/k_{1/2}}{3}
+     ```
+
+   - **En $`x = L`$ (diferencia regresiva de 3 puntos con radiación linealizada):** factorizando $`T_N^4 - T_\infty^4 = (T_N + T_\infty)(T_N^2 + T_\infty^2)(T_N - T_\infty)`$ mediante $`h_{\text{rad}}^m = \sigma\varepsilon_c(T_N^m + T_\infty)((T_N^m)^2 + T_\infty^2)`$:
+
+     ```math
+     T_N^{m+1} = \frac{\dfrac{4k_L}{2\Delta x}T_{N-1}^{m+1} - \dfrac{k_L}{2\Delta x}T_{N-2}^{m+1} + (h + h_{\text{rad}}^m)\,T_\infty}{h + h_{\text{rad}}^m + \dfrac{3k_L}{2\Delta x}}
+     ```
 
 ### 5.3 Estabilidad de Von Neumann y paso temporal dinámico
 
