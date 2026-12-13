@@ -32,7 +32,7 @@ En Chile, la transición energética ha acelerado el despliegue de baterías de 
 
 Adicionalmente, la diversidad climática chilena varía naturalmente las condiciones operacionales. Según la Dirección Meteorológica de Chile (DMC) [11, 12], las temperaturas promedio de verano abarcan desde 6,9–15,3 °C en Punta Arenas hasta máximas de 24,8 °C en Calama (entorno minero), 25,0 °C en Temuco y 30,4 °C en Santiago (con extremas históricas de 35,6 °C).
 
-Frente a los altos costos computacionales de modelos acoplados CFD+FEM 3-D [13], este proyecto implementa un modelo unidimensional no estacionario en Python que resuelve 2 horas de propagación en pocos segundos, permitiendo dimensionar el espesor crítico de barreras aislantes de fibra cerámica y evaluar el efecto del enfriamiento convectivo bajo climas del país, aportando criterios cuantitativos de diseño para una electromovilidad segura y sustentable.
+Frente a los altos costos computacionales de modelos acoplados CFD+FEM 3-D [13], este proyecto implementa un modelo unidimensional no estacionario en Python que resuelve 2 horas de propagación en pocos segundos, permitiendo dimensionar el espesor crítico de barreras aislantes de fibra cerámica y evaluar el efecto del enfriamiento convectivo bajo distintos climas del país, aportando criterios cuantitativos de diseño útiles para planificar una electromovilidad segura y sustentable.
 
 ---
 
@@ -40,8 +40,8 @@ Frente a los altos costos computacionales de modelos acoplados CFD+FEM 3-D [13],
 
 ```text
 .
-├── README.md                                  # Documentación técnica completa del proyecto
-├── Código Proyecto Grupo 9.ipynb     # Notebook principal (parámetros, solver FTCS, análisis y validación)
+├── README.md                                  # Documentación completa del proyecto
+├── Código Proyecto Grupo 9.ipynb              # Notebook principal (parámetros, resolución FTCS, análisis y validación)
 └── figuras/                                   # Gráficos generados por la simulación y esquema del sistema
     ├── esquema_sistema.png
     ├── Evolucion_perfil_incendio_espesor_aislante.png
@@ -72,7 +72,7 @@ El fenómeno de transporte modelado corresponde a conducción de calor 1-D trans
 * **Validez de la aproximación 1-D:** Las celdas prismáticas presentan una estructura térmica laminar con conductividad en el plano transversal ($k_{y-z} = 20{,}0\,\mathrm{W/(m\cdot K)}$) muy superior a la conductividad en la dirección del espesor ($k_x = 1{,}2\,\mathrm{W/(m\cdot K)}$) [14]. Con $h = 7{,}5\,\mathrm{W/(m^2\cdot K)}$ y $l_0 = W/2 = 0{,}0875\,\mathrm{m}$, el número de Biot transversal es $\mathrm{Bi_{y-z}} = h l_0 / k_{y-z} = 0{,}0328 \ll 0{,}1$, lo que valida despreciar gradientes en $y$ y $z$ frente a la variación axial en $x$ [18].
 * **Naturaleza transiente:** Con $\alpha_c = k_x/(\rho_c c_{p,c}) = 4{,}81\times 10^{-7}\text{ m}^2\text{/s}$, el tiempo difusivo en una celda es $t_{\text{dif}} \sim L_c^2/\alpha_c \approx 5{,}2\times 10^3\text{ s}$ (~86 min), mientras que sobre 150 °C las reacciones exotérmicas ocurren en segundos ($t_{\text{rx}} \ll t_{\text{dif}}$), impidiendo asumir estado estacionario.
 * **Medio sólido sin transferencia de masa:** Se desprecian la convección interna, la liberación y combustión de gases, así como las deformaciones estructurales.
-* **Contacto térmico ideal:** Se desprecia la resistencia térmica de contacto en las interfaces celda–aislante.
+* **Contacto térmico ideal:** Se desprecia la resistencia térmica de contacto en las interfases celda–aislante.
 * **Propiedades termofísicas:** $\rho_c$, $c_{p,c}$, $k_x$, $\rho_{\text{ais}}$ y $c_{p,\text{ais}}$ se asumen constantes. En cambio, la conductividad de la fibra cerámica se modela dependiente de la temperatura, $k_{\text{ais}}(T)$, interpolando linealmente datos del fabricante entre 200 °C y 1200 °C ($0{,}05\text{–}0{,}22\text{ W/(m}\cdot\text{K)}$) [15, 16].
 * **Cinética exotérmica simplificada:** Tres reacciones paralelas de primer orden tipo Arrhenius: descomposición de la capa SEI (interfase sólido-electrolito), reacción ánodo–electrolito y descomposición del cátodo NMC [6], ponderadas por la fracción másica reactiva efectiva $w_j$.
 * **Pérdidas laterales y radiación de cuerpo gris:** Por cumplirse $\mathrm{Bi_{y-z}} \ll 0{,}1$, el enfriamiento por las cuatro caras periféricas se incorpora como un sumidero volumétrico proporcional a $A_V = 2(W+H)/(WH) = 23{,}55\,\mathrm{m}^{-1}$, con coeficiente convectivo efectivo constante $h$ y radiación de cuerpo gris ($\alpha_{\mathrm{rad}} = \varepsilon$, con $\varepsilon_c = 0{,}32$ [19] y $\varepsilon_{\mathrm{ais}} = 0{,}40$ [20]).
@@ -81,9 +81,9 @@ El fenómeno de transporte modelado corresponde a conducción de calor 1-D trans
 
 El balance diferencial de energía para $T(x,t)$ en el dominio $x \in [0, L]$ con $L = N L_c + (N-1)e_{\text{ais}}$ es:
 
-$$(\rho c_p)(x)\frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\!\left(k(x,T)\frac{\partial T}{\partial x}\right) + \mu(x)\,\rho_c \sum_{j=1}^{3} w_j\,\Delta H_j\,\frac{\partial \alpha_j}{\partial t} - A_V\Big[h\big(T - T_\infty\big) + \varepsilon(x)\,\sigma\big(T^4 - T_\infty^4\big)\Big]$$
+$$(\rho c_p)(x)\frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\left(k(x,T)\frac{\partial T}{\partial x}\right) + \mu(x)\,\rho_c \sum_{j=1}^{3} w_j\,\Delta H_j\,\frac{\partial \alpha_j}{\partial t} - A_V\Big[h\big(T - T_\infty\big) + \varepsilon(x)\,\sigma\big(T^4 - T_\infty^4\big)\Big]$$
 
-donde $\mu(x) = 1$ en celda ($\Omega_{\text{celda}}$) y $\mu(x) = 0$ en aislante ($\Omega_{\text{ais}}$), y las propiedades $(\rho c_p)(x)$, $k(x,T)$ y $\varepsilon(x)$ se definen por tramos según el material. Cada grado de conversión $\alpha_j(x,t) \in [0,1]$ ($j \in \{\text{ánodo, cátodo, SEI}\}$) obedece una cinética de Arrhenius de primer orden:
+donde $\mu(x) = 1$ en celdas ($\Omega_{\text{celda}}$) y $\mu(x) = 0$ en aislantes ($\Omega_{\text{ais}}$), y las propiedades $(\rho c_p)(x)$, $k(x,T)$ y $\varepsilon(x)$ se definen por tramos según el material. Cada grado de conversión $\alpha_j(x,t) \in [0,1]$ ($j \in \{\text{ánodo, cátodo, SEI}\}$) obedece una cinética de Arrhenius de primer orden:
 
 $$\frac{\partial \alpha_j}{\partial t} = A_j\,\exp\!\left(-\frac{E_{a,j}}{R\,T}\right)(1 - \alpha_j), \qquad x \in \Omega_{\text{celda}}$$
 
@@ -102,7 +102,7 @@ $$\text{CB2 }(x = L):\quad -\left.k\frac{\partial T}{\partial x}\right\vert{}_{x
 | Símbolo | Descripción | Valor | Unidad | Fuente |
 | :--- | :--- | :--- | :--- | :---: |
 | $L_c, W, H$ | Espesor, ancho y alto de la celda (100 Ah) | 50; 175; 165 | mm | [14] |
-| $\rho_c, c_{p,c}, k_x, k_{y-z}$ | Densidad, calor específico y conductividades celda | 1856; 1343; 1,2; 20,0 | kg/m³; J/(kg·K); W/(m·K) | [14] |
+| $\rho_c, c_{p,c}, k_x, k_{y-z}$ | Densidad, calor específico y conductividades de celda | 1856; 1343; 1,2; 20,0 | kg/m³; J/(kg·K); W/(m·K) | [14] |
 | $\varepsilon_c, \varepsilon_{\text{ais}}$ | Emisividad de carcasa metálica y aislante | 0,32; 0,40 | — | [19, 20] |
 | $\rho_{\text{ais}}, c_{p,\text{ais}}, k_{\text{ais}}(T)$ | Propiedades de manta de fibra cerámica | 128; 1070; 0,05–0,22 | kg/m³; J/(kg·K); W/(m·K) | [15, 16] |
 | $e_{\text{ais}}$ | Espesores de barrera aislante evaluados | 1; 2; 3; 5 | mm | Diseño |
@@ -139,9 +139,9 @@ La elección es adecuada para el fenómeno estudiado por las siguientes razones 
 
 ### 5.2 Discretización término a término
 
-Se construye una malla espacial uniforme de $`N_x = \mathrm{round}(L / \Delta x_{\text{obj}}) + 1`$ nodos $`x_i = i\,\Delta x`$ ($`i = 0, \dots, N_x - 1`$) con paso uniforme $`\Delta x = L / (N_x - 1)`$. Al elegir $`\Delta x`$ como divisor exacto de $`L_c = 50\,\mathrm{mm}`$ y $`e_{\text{ais}} \ge 1\,\mathrm{mm}`$, las interfaces celda–aislante coinciden exactamente con nodos de la malla.
+Se construye una malla espacial uniforme de $`N_x = (L / \Delta x_{\text{obj}}) + 1`$ nodos, $`x_i = i\,\Delta x`$ ($`i = 0, \dots, N_x - 1`$) con paso uniforme $`\Delta x = L / (N_x - 1)`$. Al elegir $`\Delta x`$ como divisor exacto de $`L_c = 50\,\mathrm{mm}`$ y $`e_{\text{ais}} \ge 1\,\mathrm{mm}`$, las interfaces celda–aislante coinciden exactamente con nodos de la malla.
 
-**1. Propiedades en medio heterogéneo e interfaces:**  
+**1. Propiedades en el dominio no homogéneo e interfases:**  
 Cada intervalo $`[x_i, x_{i+1}]`$ se clasifica como celda o aislante evaluando su punto medio $`x_{i+1/2}`$. La fracción local de celda en cada nodo interior se define como el promedio de sus dos semintervalos adyacentes:
 
 $$
@@ -164,14 +164,14 @@ $$
 (\rho c_p)_i \left.\frac{\partial T}{\partial t}\right|_{i}^{m} \approx (\rho c_p)_i\,\frac{T_i^{m+1} - T_i^m}{\Delta t}
 $$
 
-**3. Término conductivo en forma conservativa (diferencias centradas en el espacio):**
+**3. Término conductivo (diferencias centradas en el espacio):**
 
 $$
 \left.\frac{\partial}{\partial x}\!\left(k(x,T)\frac{\partial T}{\partial x}\right)\right|_{i}^{m} \approx \frac{k_{i+1/2}^m\big(T_{i+1}^m - T_i^m\big) - k_{i-1/2}^m\big(T_i^m - T_{i-1}^m\big)}{\Delta x^2}
 $$
 
 **4. Término de generación química (integración exponencial exacta por paso):**  
-Congelando la tasa de reacción $`k_{r,j,i}^m = A_j\exp\!\left(-E_{a,j}/(R T_i^m)\right)\cdot\text{mask}_i`$ durante un paso $`\Delta t`$, la EDO de primer orden $`\frac{d\alpha_j}{dt} = k_{r,j,i}^m(1-\alpha_j)`$ se integra exactamente:
+Se tiene la tasa de reacción $`k_{r,j,i}^m = A_j\exp\!\left(-E_{a,j}/(R T_i^m)\right)\cdot\text{mask}_i`$ durante un paso $`\Delta t`$, con lo que la EDO de primer orden $`\frac{d\alpha_j}{dt} = k_{r,j,i}^m(1-\alpha_j)`$ se integra exactamente:
 
 $$
 \alpha_{j,i}^{m+1} = 1 - \big(1 - \alpha_{j,i}^m\big)\exp\!\big(-k_{r,j,i}^m\,\Delta t\big), \qquad \Delta\alpha_{j,i}^m = \alpha_{j,i}^{m+1} - \alpha_{j,i}^m
@@ -209,7 +209,7 @@ $$
 T_0^{m+1} = \frac{4T_1^{m+1} - T_2^{m+1} + 2\Delta x\,q_1(t)/k_{1/2}}{3}
 $$
 
-Para el borde en $`x = L`$ (diferencia regresiva de 3 puntos con radiación linealizada), factorizando $`T_N^4 - T_\infty^4 = (T_N + T_\infty)(T_N^2 + T_\infty^2)(T_N - T_\infty)`$ mediante $`h_{\text{rad}}^m = \sigma\varepsilon_c(T_N^m + T_\infty)((T_N^m)^2 + T_\infty^2)`$:
+Para el borde en $`x = L`$ (diferencia regresiva de 3 puntos con radiación linealizada), factorizando $`T_N^4 - T_\infty^4 = (T_N + T_\infty)(T_N^2 + T_\infty^2)(T_N - T_\infty)`$ para evitar iteraciones, mediante $`h_{\text{rad}}^m = \sigma\varepsilon_c(T_N^m + T_\infty)((T_N^m)^2 + T_\infty^2)`$:
 
 $$
 T_N^{m+1} = \frac{\dfrac{4k_L}{2\Delta x}T_{N-1}^{m+1} - \dfrac{k_L}{2\Delta x}T_{N-2}^{m+1} + (h + h_{\text{rad}}^m)\,T_\infty}{h + h_{\text{rad}}^m + \dfrac{3k_L}{2\Delta x}}
@@ -255,11 +255,11 @@ La convergencia numérica se evaluó en un escenario exigente con propagación e
 
 ![Independencia de grilla espacial](figuras/Independencia_grilla_espacial.png)
 
-Finalmente, se adopta **$\Delta x = 0{,}50\text{ mm}$** con **`factor_dt = 0.70`**. Al refinar de $1{,}00$ a $0{,}50\text{ mm}$, el error máximo cae un 67,2% (de $7{,}83\text{ K}$ a $2{,}57\text{ K}$, menor al 0,7% del salto térmico), el RMSE se ubica bajo $1\text{ K}$ ($0{,}90\text{ K}$) y $t_{\text{ign}}$ C2 varía apenas $0{,}17\text{ min}$. Refinar a $0{,}25\text{ mm}$ multiplicaría por aproximadamente $8\times$ el costo computacional ($\Delta t \propto \Delta x^2$ y $N_x \propto 1/\Delta x$) sin cambios relevantes en las métricas físicas.
+Finalmente, se adopta **$\Delta x = 0{,}50\text{ mm}$** con **`factor_dt = 0.70`**. Al refinar de $1{,}00$ a $0{,}50\text{ mm}$, el error máximo cae un 67,2% (de $7{,}83\text{ K}$ a $2{,}57\text{ K}$, menor al 0,7% del salto térmico), el RMSE es menor a $1\text{ K}$ ($0{,}90\text{ K}$) y $t_{\text{ign}}$ C2 varía apenas $0{,}17\text{ min}$. Refinar a $0{,}25\text{ mm}$ multiplicaría por aproximadamente $\times8$ el costo computacional (al ser $\Delta t \propto \Delta x^2$ y $N_x \propto 1/\Delta x$) sin cambios relevantes en los resultados físicos registrados.
 
 ### 6.2 Validación analítica (sólido semi-infinito)
 
-Desactivando las reacciones, pérdidas periféricas y la presencia de aislantes en la función `FTCS()`, se contrastó la resolución implementada frente a la solución exacta de conducción 1-D en un medio sólido semi-infinito, con flujo constante $q_0 = 5\text{ kW/m}^2$ durante $t = 300\text{ s}$ ($\delta \approx 4\sqrt{\alpha_c t} = 4{,}81\text{ cm} \ll L_x = 25\text{ cm}$), obtenida por analogía calor–masa a partir de la solución de semejanza con flux másico fijo [22]:
+Desactivando las reacciones, pérdidas periféricas y la presencia de aislantes en la función `FTCS()`, se contrastó la resolución implementada frente a la solución exacta de conducción 1-D en un medio sólido semi-infinito, con flujo constante $q_0 = 5\text{ kW/m}^2$ durante $t = 300\text{ s}$ ($\delta \sim \sqrt{\alpha_c t} = 1{,}2025\text{ cm} \ll L_x = 25\text{ cm}$), obtenida por analogía calor–masa a partir de la solución de semejanza con flux másico fijo [22]:
 
 $$
 T(x,t) = T_0 + \frac{q_0}{k}\left[2\sqrt{\frac{\alpha_c t}{\pi}}\exp\left(-\frac{x^2}{4\alpha_c t}\right) - x\,\mathrm{erfc}\left(\frac{x}{2\sqrt{\alpha_c t}}\right)\right]
@@ -379,7 +379,7 @@ Es posible observar que entre la temperatura mínima de Punta Arenas y una ola d
 
 ## 9. Declaración de uso de Inteligencia Artificial
 
-Durante el desarrollo de este proyecto se utilizaron herramientas de Inteligencia Artificial generativa (Google Gemini) como apoyo técnico y editorial para: (i) depuración, optimización vectorizada y documentación del código en Python; (ii) verificación de la consistencia matemática del esquema FTCS y del análisis de estabilidad; y (iii) estructuración y edición de estilo del archivo `README.md` y del informe en LaTeX. Todos los supuestos físicos, parámetros bibliográficos, ejecuciones numéricas, resultados y conclusiones fueron revisados, validados y asumidos íntegramente por los integrantes del equipo.
+Durante el desarrollo de este proyecto se utilizaron herramientas de IA generativa (puntualmente Google Gemini y ChatGPT) como apoyo técnico y soporte para: (i) revisión, corrección de errores y documentación del código en Python; (ii) verificación de la consistencia matemática del esquema FTCS y del análisis de estabilidad; (iii) estructuración y edición de estilo del archivo `README.md` y del informe en LaTeX y (iv) generación de tablas, gráficos y figuras de esquematización del sistema físico y presentación de resultados (informe y código). Todos los supuestos físicos, parámetros bibliográficos, ejecuciones numéricas, figuras, resultados y conclusiones fueron revisados, validados y asumidos íntegramente por los miembros del equipo.
 
 ---
 
