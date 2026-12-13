@@ -289,10 +289,10 @@ El notebook fue desarrollado y verificado con las siguientes versiones (compatib
 
 1. **Clonar el repositorio:**
    ```bash
-   git clone <URL-del-repositorio>
-   cd <nombre-del-repositorio>
+   git clone https://github.com/mwatsonb/grupo_9_fenomenos_de_transporte.git
+   cd grupo_9_fenomenos_de_transporte
    ```
-2. **Instalar dependencias** (se recomienda un entorno virtual):
+2. **Instalar dependencias**:
    ```bash
    pip install numpy scipy matplotlib jupyter
    ```
@@ -305,7 +305,7 @@ El notebook fue desarrollado y verificado con las siguientes versiones (compatib
    * **Sección 4:** Ejecución de simulaciones paramétricas (espesor de aislante, progresión de la cinética, coeficiente $h$, grilla combinada y escenarios climáticos nacionales).
    * **Sección 5:** Independencia de grilla temporal y espacial, análisis de Von Neumann y validación analítica.
 
-Todas las figuras se guardan automáticamente en la carpeta `figuras/` sin requerir modificaciones de rutas ni parámetros.
+Todas las figuras se guardan automáticamente en la carpeta `figuras/` sin requerir modificar rutas o parámetros.
 
 ### 7.3 Principales funciones implementadas
 
