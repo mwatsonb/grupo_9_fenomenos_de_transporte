@@ -141,78 +141,79 @@ La elección es adecuada para el fenómeno estudiado por las siguientes razones 
 
 Se construye una malla espacial uniforme de $`N_x = \mathrm{round}(L / \Delta x_{\text{obj}}) + 1`$ nodos $`x_i = i\,\Delta x`$ ($`i = 0, \dots, N_x - 1`$) con paso uniforme $`\Delta x = L / (N_x - 1)`$. Al elegir $`\Delta x`$ como divisor exacto de $`L_c = 50\,\mathrm{mm}`$ y $`e_{\text{ais}} \ge 1\,\mathrm{mm}`$, las interfaces celda–aislante coinciden exactamente con nodos de la malla.
 
-1. **Propiedades en medio heterogéneo e interfaces:**  
-   Cada intervalo $`[x_i, x_{i+1}]`$ se clasifica como celda o aislante evaluando su punto medio $`x_{i+1/2}`$. La fracción local de celda en cada nodo interior se define como el promedio de sus dos semintervalos adyacentes:
+**1. Propiedades en medio heterogéneo e interfaces:**  
+Cada intervalo $`[x_i, x_{i+1}]`$ se clasifica como celda o aislante evaluando su punto medio $`x_{i+1/2}`$. La fracción local de celda en cada nodo interior se define como el promedio de sus dos semintervalos adyacentes:
 
-   ```math
-   \mu_i = \frac{1}{2}\big(\mathbb{I}_{i-1/2} + \mathbb{I}_{i+1/2}\big) \in \{0,\; 0{,}5,\; 1\}
-   ```
+$$
+\mu_i = \frac{1}{2}\big(\mathbb{I}_{i-1/2} + \mathbb{I}_{i+1/2}\big) \in \{0,\; 0{,}5,\; 1\}
+$$
 
-   Así, se obtienen propiedades por nodo $`(\rho c_p)_i = \mu_i \rho_c c_{p,c} + (1-\mu_i)\rho_{\text{ais}} c_{p,\text{ais}}`$ y $`\varepsilon_i = \mu_i \varepsilon_c + (1-\mu_i)\varepsilon_{\text{ais}}`$, mientras que la conductividad se evalúa en puntos medios:
+Así, se obtienen propiedades por nodo $`(\rho c_p)_i = \mu_i \rho_c c_{p,c} + (1-\mu_i)\rho_{\text{ais}} c_{p,\text{ais}}`$ y $`\varepsilon_i = \mu_i \varepsilon_c + (1-\mu_i)\varepsilon_{\text{ais}}`$, mientras que la conductividad se evalúa en puntos medios:
 
-   ```math
-   k_{i+1/2}^m = \begin{cases}
-   k_x, & x_{i+1/2} \in \Omega_{\text{celda}} \\
-   k_{\text{ais}}\!\left(\tfrac{1}{2}(T_i^m + T_{i+1}^m)\right), & x_{i+1/2} \in \Omega_{\text{ais}}
-   \end{cases}
-   ```
+$$
+k_{i+1/2}^m =
+\begin{cases}
+k_x, & x_{i+1/2} \in \Omega_{\text{celda}} \\
+k_{\text{ais}}\!\left(\tfrac{1}{2}(T_i^m + T_{i+1}^m)\right), & x_{i+1/2} \in \Omega_{\text{ais}}
+\end{cases}
+$$
 
-2. **Término acumulativo (diferencia progresiva en el tiempo):**
+**2. Término acumulativo (diferencia progresiva en el tiempo):**
 
-   ```math
-   (\rho c_p)_i \left.\frac{\partial T}{\partial t}\right|_{i}^{m} \approx (\rho c_p)_i\,\frac{T_i^{m+1} - T_i^m}{\Delta t}
-   ```
+$$
+(\rho c_p)_i \left.\frac{\partial T}{\partial t}\right|_{i}^{m} \approx (\rho c_p)_i\,\frac{T_i^{m+1} - T_i^m}{\Delta t}
+$$
 
-3. **Término conductivo en forma conservativa (diferencias centradas en el espacio):**
+**3. Término conductivo en forma conservativa (diferencias centradas en el espacio):**
 
-   ```math
-   \left.\frac{\partial}{\partial x}\!\left(k(x,T)\frac{\partial T}{\partial x}\right)\right|_{i}^{m} \approx \frac{k_{i+1/2}^m\big(T_{i+1}^m - T_i^m\big) - k_{i-1/2}^m\big(T_i^m - T_{i-1}^m\big)}{\Delta x^2}
-   ```
+$$
+\left.\frac{\partial}{\partial x}\!\left(k(x,T)\frac{\partial T}{\partial x}\right)\right|_{i}^{m} \approx \frac{k_{i+1/2}^m\big(T_{i+1}^m - T_i^m\big) - k_{i-1/2}^m\big(T_i^m - T_{i-1}^m\big)}{\Delta x^2}
+$$
 
-4. **Término de generación química (integración exponencial exacta por paso):**  
-   Congelando la tasa de reacción $`k_{r,j,i}^m = A_j\exp\!\left(-E_{a,j}/(R T_i^m)\right)\cdot\text{mask}_i`$ durante un paso $`\Delta t`$, la EDO de primer orden $`\frac{d\alpha_j}{dt} = k_{r,j,i}^m(1-\alpha_j)`$ se integra exactamente:
+**4. Término de generación química (integración exponencial exacta por paso):**  
+Congelando la tasa de reacción $`k_{r,j,i}^m = A_j\exp\!\left(-E_{a,j}/(R T_i^m)\right)\cdot\text{mask}_i`$ durante un paso $`\Delta t`$, la EDO de primer orden $`\frac{d\alpha_j}{dt} = k_{r,j,i}^m(1-\alpha_j)`$ se integra exactamente:
 
-   ```math
-   \alpha_{j,i}^{m+1} = 1 - \big(1 - \alpha_{j,i}^m\big)\exp\!\big(-k_{r,j,i}^m\,\Delta t\big), \qquad \Delta\alpha_{j,i}^m = \alpha_{j,i}^{m+1} - \alpha_{j,i}^m
-   ```
+$$
+\alpha_{j,i}^{m+1} = 1 - \big(1 - \alpha_{j,i}^m\big)\exp\!\big(-k_{r,j,i}^m\,\Delta t\big), \qquad \Delta\alpha_{j,i}^m = \alpha_{j,i}^{m+1} - \alpha_{j,i}^m
+$$
 
-   La contribución térmica exacta en el paso resulta:
+La contribución térmica exacta en el paso resulta:
 
-   ```math
-   \Delta T_{\text{reac},i}^m = \sum_{j=1}^{3} d_{i,j}\,\Delta\alpha_{j,i}^m, \qquad d_{i,j} = \frac{\mu_i\,\rho_c\,w_j\,\Delta H_j}{(\rho c_p)_i}
-   ```
+$$
+\Delta T_{\text{reac},i}^m = \sum_{j=1}^{3} d_{i,j}\,\Delta\alpha_{j,i}^m, \qquad d_{i,j} = \frac{\mu_i\,\rho_c\,w_j\,\Delta H_j}{(\rho c_p)_i}
+$$
 
-5. **Término de pérdidas laterales (convección y radiación distribuidas):**
+**5. Término de pérdidas laterales (convección y radiación distribuidas):**
 
-   ```math
-   \Delta T_{\text{pérdidas},i}^m = -\frac{\Delta t\,A_V}{(\rho c_p)_i}\Big[h\big(T_i^m - T_\infty\big) + \sigma\,\varepsilon_i\big((T_i^m)^4 - T_\infty^4\big)\Big]
-   ```
+$$
+\Delta T_{\text{pérdidas},i}^m = -\frac{\Delta t\,A_V}{(\rho c_p)_i}\Big[h\big(T_i^m - T_\infty\big) + \sigma\,\varepsilon_i\big((T_i^m)^4 - T_\infty^4\big)\Big]
+$$
 
-6. **Ecuación explícita de actualización en nodos interiores ($`1 \le i \le N_x - 2`$):**
+**6. Ecuación explícita de actualización en nodos interiores** ($`1 \le i \le N_x - 2`$):
 
-   ```math
-   T_i^{m+1} = a_i^m\,T_{i+1}^m + b_i^m\,T_i^m + c_i^m\,T_{i-1}^m + \sum_{j=1}^{3} d_{i,j}\,\Delta\alpha_{j,i}^m + \Delta T_{\text{pérdidas},i}^m
-   ```
+$$
+T_i^{m+1} = a_i^m\,T_{i+1}^m + b_i^m\,T_i^m + c_i^m\,T_{i-1}^m + \sum_{j=1}^{3} d_{i,j}\,\Delta\alpha_{j,i}^m + \Delta T_{\text{pérdidas},i}^m
+$$
 
-   donde:
+donde:
 
-   ```math
-   a_i^m = \frac{k_{i+1/2}^m\,\Delta t}{(\rho c_p)_i\,\Delta x^2}, \qquad c_i^m = \frac{k_{i-1/2}^m\,\Delta t}{(\rho c_p)_i\,\Delta x^2}, \qquad b_i^m = 1 - a_i^m - c_i^m
-   ```
+$$
+a_i^m = \frac{k_{i+1/2}^m\,\Delta t}{(\rho c_p)_i\,\Delta x^2}, \qquad c_i^m = \frac{k_{i-1/2}^m\,\Delta t}{(\rho c_p)_i\,\Delta x^2}, \qquad b_i^m = 1 - a_i^m - c_i^m
+$$
 
-7. **Discretización de condiciones de borde (segundo orden en el espacio):**
+**7. Discretización de condiciones de borde (segundo orden en el espacio):**
 
-   - **En $`x = 0`$ (diferencia progresiva de 3 puntos):** $`\left.\frac{\partial T}{\partial x}\right|_{0} \approx \frac{-3T_0 + 4T_1 - T_2}{2\Delta x} = -\frac{q_1(t)}{k_{1/2}}`$, despejando:
+Para el borde en $`x = 0`$ (diferencia progresiva de 3 puntos), $`\left.\frac{\partial T}{\partial x}\right|_{0} \approx \frac{-3T_0 + 4T_1 - T_2}{2\Delta x} = -\frac{q_1(t)}{k_{1/2}}`$, despejando:
 
-     ```math
-     T_0^{m+1} = \frac{4T_1^{m+1} - T_2^{m+1} + 2\Delta x\,q_1(t)/k_{1/2}}{3}
-     ```
+$$
+T_0^{m+1} = \frac{4T_1^{m+1} - T_2^{m+1} + 2\Delta x\,q_1(t)/k_{1/2}}{3}
+$$
 
-   - **En $`x = L`$ (diferencia regresiva de 3 puntos con radiación linealizada):** factorizando $`T_N^4 - T_\infty^4 = (T_N + T_\infty)(T_N^2 + T_\infty^2)(T_N - T_\infty)`$ mediante $`h_{\text{rad}}^m = \sigma\varepsilon_c(T_N^m + T_\infty)((T_N^m)^2 + T_\infty^2)`$:
+Para el borde en $`x = L`$ (diferencia regresiva de 3 puntos con radiación linealizada), factorizando $`T_N^4 - T_\infty^4 = (T_N + T_\infty)(T_N^2 + T_\infty^2)(T_N - T_\infty)`$ mediante $`h_{\text{rad}}^m = \sigma\varepsilon_c(T_N^m + T_\infty)((T_N^m)^2 + T_\infty^2)`$:
 
-     ```math
-     T_N^{m+1} = \frac{\dfrac{4k_L}{2\Delta x}T_{N-1}^{m+1} - \dfrac{k_L}{2\Delta x}T_{N-2}^{m+1} + (h + h_{\text{rad}}^m)\,T_\infty}{h + h_{\text{rad}}^m + \dfrac{3k_L}{2\Delta x}}
-     ```
+$$
+T_N^{m+1} = \frac{\dfrac{4k_L}{2\Delta x}T_{N-1}^{m+1} - \dfrac{k_L}{2\Delta x}T_{N-2}^{m+1} + (h + h_{\text{rad}}^m)\,T_\infty}{h + h_{\text{rad}}^m + \dfrac{3k_L}{2\Delta x}}
+$$
 
 ### 5.3 Estabilidad de Von Neumann y paso temporal dinámico
 
@@ -260,7 +261,9 @@ Finalmente, se adopta **$\Delta x = 0{,}50\text{ mm}$** con **`factor_dt = 0.70`
 
 Desactivando las reacciones, pérdidas periféricas y la presencia de aislantes en la función `FTCS()`, se contrastó la resolución implementada frente a la solución exacta de conducción 1-D en un medio sólido semi-infinito, con flujo constante $q_0 = 5\text{ kW/m}^2$ durante $t = 300\text{ s}$ ($\delta \approx 4\sqrt{\alpha_c t} = 4{,}81\text{ cm} \ll L_x = 25\text{ cm}$), obtenida por analogía calor–masa a partir de la solución de semejanza con flux másico fijo [22]:
 
-$$T(x,t) = T_0 + \frac{q_0}{k}\left[2\sqrt{\frac{\alpha_c t}{\pi}}\exp\!\left(-\frac{x^2}{4\alpha_c t}\right) - x\,\operatorname{erfc}\!\left(\frac{x}{2\sqrt{\alpha_c t}}\right)\right]$$
+$$
+T(x,t) = T_0 + \frac{q_0}{k}\left[2\sqrt{\frac{\alpha_c t}{\pi}}\exp\left(-\frac{x^2}{4\alpha_c t}\right) - x\,\mathrm{erfc}\left(\frac{x}{2\sqrt{\alpha_c t}}\right)\right]
+$$
 
 Se obtuvo $T_{\text{num}}(0) = T_{\text{ana}}(0) = 86{,}91\text{ °C}$, con **$\text{RMSE} = 0{,}0011\text{ K}$** y error máximo de **$0{,}0055\text{ K}$** ($0{,}010\%$ de $\Delta T_{\max}$), verificando que la implementación numérica es adecuada.
 
