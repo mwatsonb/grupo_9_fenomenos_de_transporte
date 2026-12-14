@@ -85,7 +85,7 @@ $$(\rho c_p)(x)\frac{\partial T}{\partial t} = \frac{\partial}{\partial x}\left(
 
 donde $\mu(x) = 1$ en celdas ($\Omega_{\text{celda}}$) y $\mu(x) = 0$ en aislantes ($\Omega_{\text{ais}}$), y las propiedades $(\rho c_p)(x)$, $k(x,T)$ y $\varepsilon(x)$ se definen por tramos según el material. Cada grado de conversión $\alpha_j(x,t) \in [0,1]$ ($j \in \{\text{ánodo, cátodo, SEI}\}$) obedece una cinética de Arrhenius de primer orden:
 
-$$\frac{\partial \alpha_j}{\partial t} = A_j\,\exp\!\left(-\frac{E_{a,j}}{R\,T}\right)(1 - \alpha_j), \qquad x \in \Omega_{\text{celda}}$$
+$$\frac{\partial \alpha_j}{\partial t} = A_j\,\exp\left(-\frac{E_{a,j}}{R\,T}\right)(1 - \alpha_j), \qquad x \in \Omega_{\text{celda}}$$
 
 **Condiciones iniciales (CI):**
 
@@ -129,11 +129,11 @@ El siguiente diagrama resume los dominios sólidos ($\Omega_{\text{celda}}$ y $\
 
 ### 5.1 Fundamento teórico y justificación de la elección
 
-La ecuación de calor (EDP parabólica no lineal con propiedades que varían según el material y la temperatura) acoplada a las tres reacciones de Arrhenius se resolvió mediante el método explícito de diferencias finitas FTCS (*Forward Time–Centered Space*), de primer orden en el tiempo y segundo orden en el espacio ($\mathcal{O}(\Delta t, \Delta x^2)$).
+La ecuación de calor (EDP parabólica no lineal con propiedades que varían según el material y la temperatura) acoplada a las tres reacciones de Arrhenius se resolvió mediante el método explícito de diferencias finitas FTCS (*Forward Time–Centered Space*), de primer orden en el tiempo y segundo orden en el espacio ($`\mathcal{O}(\Delta t, \Delta x^2)`$).
 
 Este método resulta adecuado para el problema por cuatro razones principales:
 
-1. Maneja directamente los términos no lineales: Como la radiación ($T^4$), la conductividad del aislante ($k_{\text{ais}}(T)$) y las tasas de reacción se calculan con la temperatura del paso actual $m$, no es necesario resolver sistemas iterativos en cada instante.
+1. Maneja directamente los términos no lineales: Como la radiación ($T^4$), la conductividad del aislante ($`k_{\text{ais}}(T)`$) y las tasas de reacción se calculan con la temperatura del paso actual $m$, no es necesario resolver sistemas iterativos en cada instante.
 2. Cálculo rápido: Al implementar el modelo 1-D, simular 2 horas reales con $\Delta x = 0{,}5\text{ mm}$ toma pocos segundos. Esto permite probar rápidamente distintos espesores y escenarios de diseño, algo mucho más lento y costoso en modelos 3-D (CFD+FEM) [13].
 3. Considera la transición de materiales: Evaluar la conductividad en el punto medio entre nodos ($k_{i\pm 1/2}$) asegura que el flujo de calor se conserve adecuadamente al cruzar entre una celda y el aislante, sin generar oscilaciones artificiales.
 4. Controla la rapidez de reacciones: Actualizar el grado de conversión $\alpha_{j,i}$ con su solución exponencial exacta impide que la rapidez de las reacciones de Arrhenius genere valores irreales ($\alpha_j > 1$) durante el aumento brusco de temperatura.
