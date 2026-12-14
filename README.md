@@ -217,7 +217,7 @@ $$
 
 ### 5.3 Estabilidad de Von Neumann y paso temporal dinámico
 
-Para difusión pura homogénea, el análisis de estabilidad de Von Neumann evalúa el factor de amplificación $G(\beta) = 1 - 4r\sin^2(\beta/2)$ para cada modo espacial $\beta \in [0,\pi]$, donde $r = \alpha\,\Delta t / \Delta x^2$ es el número de Fourier de malla. La condición $\vert{}G(\beta)\vert{} \le 1$ impone el límite estándar $r \le 0{,}5$.
+Para difusión pura homogénea, el análisis de estabilidad de Von Neumann evalúa el factor de amplificación $G(\beta)$ para cada modo espacial $\beta \in [0,\pi]$, donde $r = \alpha\,\Delta t / \Delta x^2$ es el número de Fourier de malla [23]. La condición $\vert{}G(\beta)\vert{} \le 1$ impone el límite estándar $r \le 0{,}5$.
 
 ![Análisis de estabilidad de Von Neumann](figuras/Estabilidad_Von_Neumann.png)
 
@@ -335,13 +335,13 @@ Todas las figuras se guardan automáticamente en la carpeta `figuras/` sin reque
 
 ![Evolución espacio-temporal por espesor de aislante](figuras/Evolucion_perfil_incendio_espesor_aislante.png)
 
-Se valida la situación física y la importancia en temas de sustentabilidad: Conforme a la ley de Fourier, aumentar el espesor de fibra cerámica eleva la resistencia conductiva entre celdas. Pasar de 1 mm a 2 mm retrasa la ignición de la segunda celda en 27,8 min (superando ampliamente el margen exigido de 5 min [6]), mientras que un espesor de 3 mm contiene completamente el fallo en la celda 1, evitando el 80–90% de la energía exotérmica y las emisiones tóxicas potenciales del módulo.
+Se valida la situación física y la importancia en temas de sustentabilidad. Conforme a la ley de Fourier, aumentar el espesor de fibra cerámica eleva la resistencia conductiva entre celdas. Pasar de 1 mm a 2 mm retrasa la ignición de la segunda celda en 27,8 min (superando ampliamente el margen exigido de 5 min [6]), mientras que un espesor de 3 mm contiene completamente el fallo en la celda 1, evitando el 80–90% de la energía exotérmica y las emisiones tóxicas potenciales del módulo.
 
 ### 8.2 Efecto simultáneo de aislamiento y enfriamiento convectivo (5 celdas, 90 min)
 
 ![Celdas comprometidas según espesor y convección](figuras/Celdas_incendiadas_vs_espesor.png)
 
-Se concluye una implicancia física relevante: Con convección natural ($h = 5{,}0\text{–}7{,}5\text{ W/(m}^2\cdot\text{K)}$), la contención total en la celda 1 requiere 3 mm de aislante (reducción del 80% de celdas comprometidas frente a 1 mm), sin mejora adicional al pasar a 5 mm. En cambio, con convección forzada moderada ($h = 15{,}0\text{ W/(m}^2\cdot\text{K)}$), basta 2 mm para contener la propagación en cadena, reduciendo volumen y masa del paquete.
+Se concluye una implicancia física relevante. Con convección natural ($h = 5{,}0\text{–}7{,}5\text{ W/(m}^2\cdot\text{K)}$), la contención total en la celda 1 requiere 3 mm de aislante (reducción del 80% de celdas comprometidas frente a 1 mm), sin mejora adicional al pasar a 5 mm. En cambio, con convección forzada moderada ($h = 15{,}0\text{ W/(m}^2\cdot\text{K)}$), basta 2 mm para contener la propagación en cadena, reduciendo volumen y masa del paquete.
 
 ### 8.3 Impacto de los escenarios climáticos de Chile (5 celdas, 1 mm, 60 min)
 
@@ -379,7 +379,7 @@ Es posible observar que entre la temperatura mínima de Punta Arenas y una ola d
 
 ## 9. Declaración de uso de Inteligencia Artificial
 
-Durante el desarrollo de este proyecto se utilizaron herramientas de IA generativa (puntualmente Google Gemini y ChatGPT) como apoyo técnico y soporte para: (i) revisión, corrección de errores y documentación del código en Python; (ii) verificación de la consistencia matemática del esquema FTCS y del análisis de estabilidad; (iii) estructuración y edición de estilo del archivo `README.md` y del informe en LaTeX y (iv) generación de tablas, gráficos y figuras de esquematización del sistema físico y presentación de resultados (informe y código). Todos los supuestos físicos, parámetros bibliográficos, ejecuciones numéricas, figuras, resultados y conclusiones fueron revisados, validados y asumidos íntegramente por los miembros del equipo.
+Durante el desarrollo de este proyecto se utilizaron herramientas de IA (puntualmente Google Gemini y ChatGPT) como apoyo técnico y soporte para: (i) revisión, corrección de errores y documentación del código en Python; (ii) verificación de la consistencia matemática del esquema FTCS y del análisis de estabilidad; (iii) estructuración y edición de estilo del archivo `README.md` y del informe en LaTeX; (iv) generación de tablas, gráficos y esquemas del sistema físico y presentación de resultados. Todos los supuestos físicos, parámetros bibliográficos, ejecuciones numéricas, figuras y resultados fueron revisados, validados y asumidos por los miembros del equipo.
 
 ---
 
@@ -406,4 +406,5 @@ Durante el desarrollo de este proyecto se utilizaron herramientas de IA generati
 [19] Hatchard, T. D., Trussler, S., y Dahn, J. R. Importance of heat transfer by radiation in Li-ion batteries during thermal abuse. *Electrochemical and Solid-State Letters*, 2000, 3(7), 305–308.  
 [20] Bergman, T. L., Lavine, A. S., Incropera, F. P., y DeWitt, D. P. *Fundamentals of Heat and Mass Transfer*. 7.ª ed., John Wiley & Sons, 2011.  
 [21] National Institute of Standards and Technology (NIST). *CODATA Internationally Recommended Values of the Fundamental Physical Constants*. Disponible en: https://physics.nist.gov/cuu/Constants/  
-[22] Deen, W. M. *Analysis of Transport Phenomena*. 2.ª ed., Oxford University Press, 2012, §§4.1–4.2, pp. 113–120.
+[22] Deen, W. M. *Analysis of Transport Phenomena*. 2.ª ed., Oxford University Press, 2012, §§4.1–4.2, pp. 113–120.  
+[23] Massachusetts Institute of Technology (MIT), Department of Mathematics. *Von Neumann Stability Analysis (18.300 Lecture Notes)*. Disponible en: https://math.mit.edu/classes/18.300/Notes/Notes_vNSA.pdf
