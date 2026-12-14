@@ -129,13 +129,14 @@ El siguiente diagrama resume los dominios sólidos ($\Omega_{\text{celda}}$ y $\
 
 ### 5.1 Fundamento teórico y justificación de la elección
 
-El sistema acoplado (una EDP parabólica no lineal con conductividad variable por tramos + tres EDO rígidas de Arrhenius por nodo) se resolvió mediante el método explícito de diferencias finitas **FTCS** (*Forward Time–Centered Space*), de orden $\mathcal{O}(\Delta t, \Delta x^2)$ en regiones homogéneas.
+La ecuación de calor (EDP parabólica no lineal con propiedades que varían según el material y la temperatura) acoplada a las tres reacciones de Arrhenius se resolvió mediante el método explícito de diferencias finitas FTCS (*Forward Time–Centered Space*), de primer orden en el tiempo y segundo orden en el espacio ($\mathcal{O}(\Delta t, \Delta x^2)$).
 
-La elección es adecuada para el fenómeno estudiado por las siguientes razones principales:
-1. **Tratamiento directo de no linealidades:** Al evaluar explícitamente $T^4$ (radiación), $k_{\text{ais}}(T)$ y la cinética de Arrhenius en el nivel temporal $m$, se evita resolver sistemas no lineales iterativos según cada paso de tiempo.
-2. **Eficiencia computacional:** En 1-D vectorizado con `NumPy`, simular 2 horas físicas con $\Delta x = 0{,}5\text{ mm}$ toma pocos segundos, permitiendo barridos paramétricos exhaustivos de diseño imposibles de ejecutar rápidamente en CFD+FEM 3-D [13].
-3. **Acoplamiento limpio con medios heterogéneos:** La formulación en forma conservativa con conductividades en puntos medios ($k_{i\pm 1/2}$) garantiza continuidad de flujo de calor a través de las interfaces celda–aislante sin introducir oscilaciones espurias.
-4. **Resolución de la rigidez química:** La actualización exponencial exacta de $\alpha_{j,i}$ evita que los altos factores preexponenciales de Arrhenius produzcan sobrepasos no físicos ($\alpha_j > 1$) durante el salto térmico.
+Este método resulta adecuado para el problema por cuatro razones principales:
+
+1. Maneja directamente los términos no lineales: Como la radiación ($T^4$), la conductividad del aislante ($k_{\text{ais}}(T)$) y las tasas de reacción se calculan con la temperatura del paso actual $m$, no es necesario resolver sistemas iterativos en cada instante.
+2. Cálculo rápido: Al implementar el modelo 1-D, simular 2 horas reales con $\Delta x = 0{,}5\text{ mm}$ toma pocos segundos. Esto permite probar rápidamente distintos espesores y escenarios de diseño, algo mucho más lento y costoso en modelos 3-D (CFD+FEM) [13].
+3. Considera la transición de materiales: Evaluar la conductividad en el punto medio entre nodos ($k_{i\pm 1/2}$) asegura que el flujo de calor se conserve adecuadamente al cruzar entre una celda y el aislante, sin generar oscilaciones artificiales.
+4. Controla la rapidez de reacciones: Actualizar el grado de conversión $\alpha_{j,i}$ con su solución exponencial exacta impide que la rapidez de las reacciones de Arrhenius genere valores irreales ($\alpha_j > 1$) durante el aumento brusco de temperatura.
 
 ### 5.2 Discretización término a término
 
